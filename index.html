@@ -1758,9 +1758,9 @@ const MENU_FIESTAS=[
  {n:"Panettone",v:[["Panettone",790]]},
  {n:"Budín inglés",v:[["Budín inglés",600]]},
  /* Postres individuales en caja de 6 o de 12, mezclando variedades (sin mínimo por variedad). Precio por unidad: pu.
-    PENDIENTE: elegir la selección de variedades. Mientras tanto van todas las de la carta. */
+    Selección de variedades para las fiestas (mismos nombres que en la carta). */
  {n:"Postres individuales",caja:1,tam:[6,12],pu:165,
-  variedades:C.find(x=>x.id==="dulces").items[0].v.map(v=>v[0])}
+  variedades:["Lemon pie","Crema pastelera y frutos rojos","Pavlova","Havannet","Crema de naranja y ganache de chocolate belga","Cheesecake de maracuyá"]}
 ].filter(Boolean);
 const DIASL=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
 const verFiestas=new URLSearchParams(location.search).has("fiestas");
