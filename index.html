@@ -575,11 +575,7 @@ section.cat{grid-template-columns:1fr;gap:clamp(36px,5vw,56px)}
 @media (max-width:820px){.dest-lista{grid-template-columns:repeat(2,minmax(0,1fr))}.dest-foto{aspect-ratio:1}.dest-txt{padding:12px 14px}.dest-txt strong{font-size:.98rem}.dest-ver{display:none}}
 /* Dos variantes, en damero: canela con blanco y crema con canela */
 .dest-lista .dest-txt{background:var(--canela);color:var(--blanco)}
-@media (min-width:821px){.dest-lista li:is(:nth-child(2),:nth-child(4),:nth-child(5),:nth-child(7)) .dest-txt{background:var(--crema);color:var(--canela);border:1px solid var(--rosado);border-top:0;border-radius:0 0 22px 22px}}
-@media (max-width:820px){
-  .dest-lista li .dest-txt{background:var(--canela);color:var(--blanco);border:0}
-  .dest-lista li:is(:nth-child(2),:nth-child(3),:nth-child(6),:nth-child(7)) .dest-txt{background:var(--crema);color:var(--canela);border:1px solid var(--rosado);border-top:0;border-radius:0 0 22px 22px}
-}
+/* Todas las categorías iguales: franja canela con letra blanca */
 
 .como{border-radius:24px}
 
@@ -764,7 +760,7 @@ nav.indice .menu-btn:hover{background:var(--canela);color:var(--blanco)}
 .destacados{padding-bottom:clamp(40px,6vw,64px)}
 .dest-lista{display:flex!important;flex-wrap:wrap;justify-content:center}
 .dest-lista li{flex:0 0 calc((100% - 3 * clamp(12px,2vw,20px)) / 4)}
-@media (max-width:820px){.dest-lista li{flex-basis:calc((100% - clamp(12px,2vw,20px)) / 2)}.dest-lista li:last-child:nth-child(odd){flex-basis:100%}.dest-lista li:last-child:nth-child(odd) a{flex-direction:row}.dest-lista li:last-child:nth-child(odd) .dest-foto{flex:0 0 50%;aspect-ratio:1}.dest-lista li:last-child:nth-child(odd) .dest-foto img{object-position:center 40%}.dest-lista li:last-child:nth-child(odd) .dest-txt{justify-content:center;text-align:center;padding:16px}.dest-lista li:last-child:nth-child(odd) .dest-txt strong{font-size:1.15rem}.dest-lista li:last-child:nth-child(odd):nth-child(7) .dest-txt{border-top:1px solid var(--rosado);border-left:0;border-radius:0 22px 22px 0}}
+@media (max-width:820px){.dest-lista li{flex-basis:calc((100% - clamp(12px,2vw,20px)) / 2)}.dest-lista li:last-child:nth-child(odd){flex-basis:100%}.dest-lista li:last-child:nth-child(odd) a{flex-direction:row}.dest-lista li:last-child:nth-child(odd) .dest-foto{flex:0 0 50%;aspect-ratio:1}.dest-lista li:last-child:nth-child(odd) .dest-foto img{object-position:center 40%}.dest-lista li:last-child:nth-child(odd) .dest-txt{justify-content:center;text-align:center;padding:16px}.dest-lista li:last-child:nth-child(odd) .dest-txt strong{font-size:1.15rem}}
 /* Invitación a Eventos */
 .invita{padding-bottom:clamp(64px,9vw,112px)}
 .invita-card{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border-radius:24px;overflow:hidden;background:var(--canela);color:var(--blanco);text-decoration:none;transition:transform .35s ease,box-shadow .35s ease}
@@ -847,48 +843,205 @@ nav.indice .menu-btn:hover{background:var(--canela);color:var(--blanco)}
 .checkout .ds-paso{background:var(--crema);border:1px solid var(--rosado)}
 .checkout .cuenta{border-color:var(--rosado)}
 .checkout .co-foot{box-shadow:none;border-top:1px solid var(--rosado)}
-
 /* ── Fiestas (24 y 31 de diciembre) ── */
-/* Cartel en el inicio: fondo de hojas y bayas con etiqueta ovalada beige al centro */
-.fiestas-wrap{padding-top:clamp(28px,4vw,44px)}
-.fiestas-wrap[hidden]{display:none!important}
-.fiestas-cartel{position:relative;display:flex;align-items:center;justify-content:center;width:100%;font:inherit;border:0;border-radius:18px;cursor:pointer;background:#F3E3C4 url("recursos/fiestas-hojas.jpg") center/cover no-repeat;padding:clamp(36px,6vw,64px) clamp(14px,4vw,64px);text-align:center;color:inherit}
-.fiestas-cartel .caja{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#EFE1C8;border-radius:clamp(70px,12vw,140px)/clamp(64px,9vw,100px);padding:clamp(26px,3.5vw,36px) clamp(36px,6vw,80px);box-shadow:inset 0 0 0 7px #EFE1C8,inset 0 0 0 8px rgba(122,82,67,.45),0 8px 24px rgba(74,58,51,.22);transition:transform .25s}
-.fiestas-cartel:hover .caja{transform:translateY(-2px)}
-.fiestas-cartel .eyebrow{color:#9E4A3A;white-space:nowrap}
-@media (max-width:420px){.fiestas-cartel .eyebrow{letter-spacing:.2em;font-size:.66rem}}
-.fiestas-cartel strong{font-weight:300;font-size:clamp(1.5rem,3.2vw,2.2rem);line-height:1.1;color:var(--tinta);text-wrap:balance}
-.fiestas-cartel em{font-style:normal;margin-top:6px;padding:9px 20px;border-radius:999px;background:var(--salvia);color:var(--blanco);font-size:.86rem;font-weight:500;transition:background .2s}
-.fiestas-cartel:hover em{background:#6F826F}
-.fiestas-cartel:focus-visible{outline:2px solid var(--tinta);outline-offset:3px}
-/* Menú de fiestas: la carta se cambia por el menú de fiestas (todas sus categorías en una sola pantalla) */
-.fiestas-portada{display:none;background:var(--salvia);color:var(--blanco);text-align:center;padding:clamp(48px,9vw,96px) 20px clamp(40px,7vw,72px)}
-html.modo-fiestas .fiestas-portada{display:block}
-html.modo-fiestas .pasos-wrap,html.modo-fiestas .vista-sig{display:none!important}
-.fiestas-portada .eyebrow{color:var(--crema)}
-.fiestas-portada h1{margin:10px 0 14px;font-weight:200;font-size:clamp(2.6rem,7vw,4.6rem);line-height:1;letter-spacing:-.01em}
-.fiestas-portada p+p{margin-top:10px}
-.fiestas-portada p{margin:0 auto;max-width:46ch;color:var(--crema);font-size:.98rem;line-height:1.55}
-.fiestas-portada .derivado{margin-top:16px;display:inline-block;background:var(--blanco);color:var(--tinta);padding:10px 16px;font-size:.9rem;border-radius:12px}
-.volver-carta{font:inherit;font-size:.9rem;padding:9px 16px;border:1px solid var(--blanco);border-radius:999px;background:transparent;color:var(--blanco);cursor:pointer;margin-top:22px;text-decoration:none;display:inline-block}
-.volver-carta:hover{background:var(--blanco);color:var(--salvia)}
-.nav-fiestas{display:none}
-html.modo-fiestas .nav-fiestas{display:flex;align-items:center;flex:none;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--salvia);white-space:nowrap}
-html.modo-fiestas nav.indice .mini{display:none}
-html.modo-fiestas nav.indice{border-bottom:2px solid var(--salvia)}
-html.modo-fiestas nav.indice a.volver{border-color:var(--salvia);color:var(--salvia)}
-html.modo-fiestas nav.indice a.volver:hover{background:var(--salvia);color:var(--blanco)}
-html.modo-fiestas nav.indice ul a.activa,html.modo-fiestas nav.indice ul a:hover{color:var(--salvia);border-bottom-color:var(--salvia)}
-html.modo-fiestas .cat-aside h2,html.modo-fiestas .cat-aside .ilus{color:var(--salvia)}
-@media (max-width:700px){html.modo-fiestas .nav-fiestas{display:none}}
-.menu-fiestas[hidden]{display:none}
-.chips button.fiesta{border-color:var(--salvia);color:var(--salvia)}
-.chips button.fiesta small{color:var(--salvia)}
-.co-foot button.wa{font:inherit;border:0;cursor:pointer;display:block;width:100%;text-align:center;background:var(--salvia);color:var(--blanco);font-weight:500;letter-spacing:.04em;padding:15px 22px;border-radius:14px}
-.co-foot button.wa[aria-disabled="true"]{background:#B7C2B7}
+:root{--bordo:#6E826F;--bordo-osc:#5A6C5B;--baya:#839683}
+/* Opción A · destacada al comienzo de «Nuestra carta» */
+.fa{margin-bottom:clamp(12px,2vw,20px)}
+.fa a{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);border-radius:24px;overflow:hidden;background:var(--bordo);color:var(--blanco);text-decoration:none;transition:transform .35s ease,box-shadow .35s ease}
+.fa a:hover{transform:translateY(-3px);box-shadow:0 18px 40px -18px rgba(60,72,60,.6)}
+.fa a:focus-visible{outline:2px solid var(--bordo);outline-offset:4px}
+.fa-fotos{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3px;min-height:320px;background:var(--bordo)}
+.fa-fotos img{width:100%;height:100%;object-fit:cover;display:block;min-height:0}
+.fa-fotos img:first-child{grid-row:span 2}
+.fa-txt{display:flex;flex-direction:column;justify-content:center;gap:16px;padding:clamp(24px,4vw,48px)}
+.fa-txt .eyebrow{color:#E9D9BF}
+.fa-txt strong{font-weight:200;font-size:clamp(2rem,4vw,3rem);line-height:1.02;letter-spacing:-.01em}
+.f-fechas{display:flex;gap:clamp(16px,3vw,28px)}
+.f-fecha{display:flex;align-items:center;gap:10px}
+.f-fecha b{font-weight:200;font-size:clamp(2.4rem,5vw,3.2rem);line-height:.9;font-variant-numeric:tabular-nums}
+.f-fecha span{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;line-height:1.35;font-weight:500;text-align:left;white-space:nowrap}
+.f-fecha small{display:block;font-size:.72rem;letter-spacing:.04em;text-transform:none;font-weight:300;opacity:.85}
+.f-btn{align-self:flex-start;border:1px solid rgba(255,255,255,.85);border-radius:999px;padding:11px 24px;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500;transition:background .3s,color .3s}
+.fa a:hover .f-btn,.fb a:hover .f-btn{background:var(--blanco);color:var(--bordo)}
+.f-tuyo{font-size:.82rem;font-weight:600;color:#F3E3C4}
+@media (max-width:720px){.fa a{grid-template-columns:1fr}.fa-fotos{min-height:0;aspect-ratio:16/11}.f-btn{align-self:stretch;text-align:center}}
+/* Opción B · franja de color entre la portada y la carta */
+/* Tarjeta «Armá tu mesa»: verde con destellos dorados, arbolito con estrella dorada y adorno al pie */
+.fb{padding-top:clamp(28px,5vw,56px);color:var(--blanco);--oro:#D9BA7C}
+.fb a{position:relative;overflow:hidden;max-width:820px;margin-inline:auto;display:flex;flex-direction:column;align-items:center;gap:clamp(18px,2.6vw,26px);text-align:center;padding:clamp(28px,5vw,56px) clamp(20px,5vw,64px) clamp(22px,3.5vw,36px);border-radius:28px;background:linear-gradient(100deg,#829379 0%,#7A8C72 50%,#728568 100%);color:inherit;text-decoration:none;box-shadow:0 22px 44px -26px rgba(60,80,60,.6);transition:transform .35s ease,box-shadow .35s ease}
+.fb a:hover{transform:translateY(-4px);box-shadow:0 28px 52px -24px rgba(60,80,60,.7)}
+.fb a:focus-visible{outline:2px solid var(--bordo);outline-offset:4px}
+.fb a>*:not(.fdeco){position:relative;z-index:1}
+.fdeco{position:absolute;inset:0;pointer-events:none}
+.fdeco .ch{position:absolute;width:calc(var(--s) / 1230 * 135%);aspect-ratio:1;transform:translate(-50%,-50%);color:var(--oro);animation:fb-titila 3.6s ease-in-out infinite;animation-delay:var(--d,0s)}
+.fdeco .ch svg{display:block;width:100%;height:100%}
+.fdeco .pt{position:absolute;width:clamp(4px,.6vw,6px);height:clamp(4px,.6vw,6px);border-radius:50%;background:var(--oro);transform:translate(-50%,-50%);opacity:.9}
+@keyframes fb-titila{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:1}50%{transform:translate(-50%,-50%) scale(.72);opacity:.55}}
+.fb-arbol{display:block;width:clamp(96px,14vw,132px);color:var(--blanco)}
+.fb-arbol svg{display:block;width:100%;height:auto}
+.fb-txt{display:flex;flex-direction:column;align-items:center;gap:clamp(12px,2vw,20px);min-width:0}
+.fb-txt strong{font-weight:300;font-size:clamp(2rem,5vw,3.1rem);line-height:1.12;text-wrap:balance;max-width:14ch}
+.fb .f-fechas{justify-content:center}
+.fb .f-fecha b{font-weight:300}
+.fb .f-fecha small{font-size:clamp(.9rem,1.6vw,1.05rem);letter-spacing:0;opacity:1;font-weight:300;line-height:1.2}
+.fb .f-btn{align-self:stretch;width:100%;max-width:560px;margin-inline:auto;text-align:center;padding:14px 24px;font-size:.8rem;letter-spacing:.3em}
+.fb a:hover .f-btn{background:var(--blanco);color:#6E826F}
+.forn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:520px;margin-inline:auto}
+.forn i{flex:1;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--oro))}
+.forn i:last-child{background:linear-gradient(90deg,var(--oro),transparent)}
+.forn .ch{width:34px;color:var(--oro)}
+.forn .ch svg{display:block;width:100%;height:auto}
+@media (prefers-reduced-motion:reduce){.fdeco .ch{animation:none}.fb a{transition:none}}
+
+/* Opción C · aviso fino arriba de todo */
+.fc-barra{display:block;background:var(--bordo);color:var(--blanco);text-decoration:none;font-size:.86rem;line-height:1.35}
+.fc-barra .wrap{display:flex;align-items:center;justify-content:center;gap:8px 16px;flex-wrap:wrap;padding-block:11px;text-align:center}
+.fc-barra b{font-weight:600}
+.fc-barra em{font-style:normal;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;border-bottom:1px solid currentColor;padding-bottom:1px;white-space:nowrap}
+.fc-barra:hover em{opacity:.8}
+.fiestas-home[hidden],.fa[hidden],.fc-barra[hidden]{display:none!important}
+/* «Fiestas» resaltado en las categorías y en el menú */
+nav.indice ul a[href="#fiestas"]{align-self:center;padding:7px 14px;margin-block:8px;border:0;border-radius:999px;background:var(--bordo);color:var(--blanco);font-weight:600}
+nav.indice ul a[href="#fiestas"]:hover,nav.indice ul a[href="#fiestas"].activa{background:var(--bordo-osc);color:var(--blanco);border:0}
+nav.indice ul li:has(> a[href="#fiestas"]){display:flex;align-items:center}
+#menu-carta a[href="#fiestas"]{grid-column:1/-1;justify-self:start;font-weight:600;font-size:1rem;background:var(--bordo);color:var(--blanco);border-radius:999px;padding:8px 18px;text-decoration:none}
+
+/* Pantalla del menú de fiestas: dos fechas grandes y dos datos clave */
+html[data-cat="fiestas"] .cat-aside .eyebrow{color:var(--bordo)}
+.fx-pie{display:flex;justify-content:center;margin-top:clamp(28px,4vw,44px)}
+html[data-cat="fiestas"] .cat-aside h2{color:var(--bordo)}
+html[data-cat="fiestas"] .cat-aside h2::before,html[data-cat="fiestas"] .cat-aside h2::after{background:var(--bordo)}
+html[data-cat="fiestas"] .cat-aside .ilus{color:var(--bordo)}
+.fx{width:100%;max-width:620px;background:var(--blanco);border-radius:22px;border-top:4px solid var(--bordo);padding:clamp(20px,4vw,28px) clamp(16px,4vw,32px);display:flex;flex-direction:column;gap:18px;text-align:center}
+.fx-tit{margin:0;font-size:1.05rem;line-height:1.4;color:var(--tinta);text-wrap:balance}
+.fx-tit b{font-weight:600;color:var(--bordo)}
+.fx-dias{display:grid;grid-template-columns:1fr 1fr}
+.fx-dia{display:flex;flex-direction:column;align-items:center;gap:4px;padding:0 8px}
+.fx-dia+.fx-dia{border-left:1px solid var(--linea)}
+.fx-num{font-weight:200;font-size:clamp(3rem,9vw,4rem);line-height:.9;color:var(--bordo);font-variant-numeric:tabular-nums}
+.fx-nom{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--tinta-suave)}
+.fx-lim{font-size:.86rem;color:var(--tinta);line-height:1.35}
+.fx-quedan{margin-top:4px;font-size:.74rem;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--crema);color:var(--tinta-suave)}
+.fx-quedan.pronto{background:var(--bordo);color:var(--blanco)}
+.fx-dia.cerrado .fx-num,.fx-dia.cerrado .fx-nom,.fx-dia.cerrado .fx-lim{color:var(--rosado)}
+.fx-notas{list-style:none;margin:0;padding:16px 0 0;border-top:1px solid var(--linea);display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;font-size:.88rem;color:var(--tinta-suave)}
+.fx-notas li{display:flex;align-items:center;gap:8px}
+.fx-notas svg{flex:none;width:18px;height:18px;color:var(--bordo)}
+/* Checkout en modo fiestas: días como tarjetas y pago en dos pasos */
+.chips button.fiesta{border:1px dashed var(--bordo);color:var(--bordo)}
+.chips button.fiesta small{color:var(--bordo);font-weight:600}
+#co-fechas.dias-fiesta{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#co-fechas.dias-fiesta button{border-radius:14px;padding:14px 12px;font-size:1rem}
+#co-fechas.dias-fiesta button small{margin-bottom:2px}
 .co-foot [hidden]{display:none!important}
+/* Caja de postres individuales */
+.caja-tam{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 18px}
+.caja-tam button{font:inherit;display:flex;flex-direction:column;gap:2px;align-items:flex-start;padding:12px 14px;border:1.5px solid var(--rosado);border-radius:14px;background:var(--blanco);color:var(--tinta);cursor:pointer;text-align:left}
+.caja-tam button strong{font-weight:600}
+.caja-tam button span{font-size:.88rem;color:var(--tinta-suave)}
+.caja-tam button[aria-pressed="true"]{border-color:var(--bordo);background:var(--bordo);color:var(--blanco)}
+.caja-tam button[aria-pressed="true"] span{color:#F3D9C9}
+.caja-tam button:focus-visible{outline:2px solid var(--tinta);outline-offset:2px}
+.cctrl{flex:none;display:flex;align-items:center;gap:6px;justify-content:flex-end}
+.cctrl button{font:inherit;width:32px;height:32px;border-radius:50%;border:1px solid var(--canela);background:var(--blanco);color:var(--canela);cursor:pointer;display:grid;place-items:center;font-size:1.1rem;line-height:1;padding:0}
+.cctrl button:hover:not(:disabled){background:var(--canela);color:var(--blanco)}
+.cctrl button:disabled{opacity:.35;cursor:not-allowed}
+.cctrl button:focus-visible{outline:2px solid var(--tinta);outline-offset:2px}
+.cctrl .q{min-width:18px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums;color:var(--canela)}
+.cctrl .menos,.cctrl .q{display:none}
+.cctrl.on .menos,.cctrl.on .q{display:grid}
+.caja-en{margin-top:18px;padding:14px 16px;border-radius:14px;background:var(--blanco);font-size:.88rem}
+.caja-en-tit{margin:0 0 6px;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--bordo)}
+.caja-en ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.caja-en li{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.caja-en button{font:inherit;font-size:.8rem;border:0;background:none;color:var(--tinta-suave);text-decoration:underline;cursor:pointer;flex:none}
+.caja-pie{justify-content:space-between;align-items:center;gap:12px}
+.caja-cuenta{font-weight:600;color:var(--tinta)}
+.caja-agregar{font:inherit;border:0;border-radius:14px;background:var(--bordo);color:var(--blanco);padding:14px 22px;font-weight:500;cursor:pointer}
+.caja-agregar:disabled{background:#D9C3B6;cursor:not-allowed}
+@media (max-width:520px){.caja-pie{flex-direction:column;align-items:stretch;text-align:center}}
+/* Aviso de fiestas en la carta común */
+.fc-wrap{padding-top:12px}
+.fc-wrap[hidden],.fd-wrap[hidden]{display:none!important}
+html[data-cat="fiestas"] .fc-wrap{display:none!important}
+.fc-aviso{display:flex;align-items:center;gap:clamp(12px,2.5vw,24px);text-decoration:none;color:var(--tinta);background:var(--blanco);border:1.5px solid var(--bordo);border-radius:18px;padding:10px clamp(12px,2.5vw,20px) 10px 10px;transition:box-shadow .3s}
+.fc-aviso:hover{box-shadow:0 12px 28px -16px rgba(74,58,51,.4)}
+.fc-aviso:focus-visible{outline:2px solid var(--bordo);outline-offset:3px}
+.fc-foto{flex:none;width:64px;height:64px;border-radius:12px;background:#F3E3C4 url("recursos/fiestas-hojas.jpg") center/260px no-repeat}
+.fc-txt{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.fc-txt strong{font-weight:600;font-size:.98rem;line-height:1.3;color:#9E4A3A}
+.fc-txt span{font-size:.85rem;line-height:1.4;color:var(--tinta-suave)}
+.fc-btn{flex:none;padding:10px 18px;border-radius:999px;background:var(--bordo);color:var(--blanco);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;white-space:nowrap}
+@media (max-width:640px){.fc-aviso{flex-wrap:wrap}.fc-foto{width:52px;height:52px}.fc-txt{flex:1 1 calc(100% - 70px)}.fc-btn{flex:1 1 100%;text-align:center}}
+/* Aviso al pasar un pedido de la carta al menú de fiestas */
+.fd-wrap{padding-top:12px}
+.fd-aviso{position:relative;background:var(--blanco);border-left:4px solid var(--bordo);border-radius:14px;padding:16px 48px 16px 18px;font-size:.92rem;line-height:1.5;color:var(--tinta)}
+.fd-aviso p{margin:0}
+.fd-aviso p+p,.fd-aviso p+ul,.fd-aviso ul+p{margin-top:8px}
+.fd-aviso ul{margin:4px 0 0;padding-left:20px}
+.fd-aviso strong{color:#9E4A3A}
+.fd-aviso .ok strong{color:var(--bordo)}
+.fd-aviso small{display:block;margin-top:8px;color:var(--tinta-suave);font-size:.82rem}
+.fd-cerrar{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;border:1px solid var(--linea);background:var(--blanco);color:var(--tinta);font:inherit;font-size:1.2rem;line-height:1;cursor:pointer}
+#co-fechas-nota{margin:2px 0 0}
+/* ══ Estética de fiestas en todos lados (mismo verde, destellos dorados y arbolito) ══ */
+:root{--oro:#D9BA7C;--fverde:linear-gradient(100deg,#829379 0%,#7A8C72 50%,#728568 100%);--fverde-plano:#7A8C72}
+.fdeco{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:inherit;z-index:0}
+.forn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:520px;margin-inline:auto}
+.forn i{flex:1;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--oro))}
+.forn i:last-child{background:linear-gradient(90deg,var(--oro),transparent)}
+.forn .ch{width:34px;color:var(--oro)}
+.forn .ch svg{display:block;width:100%;height:auto}
+html[data-cat="fiestas"] #fiestas .cat-aside h2{color:var(--bordo);font-weight:300}
+html[data-cat="fiestas"] #fiestas .cat-aside h2{justify-content:center}
+html[data-cat="fiestas"] #fiestas .cat-aside h2::before,html[data-cat="fiestas"] #fiestas .cat-aside h2::after{display:none}
+html[data-cat="fiestas"] #fiestas .cat-aside .ilus{color:var(--bordo);width:clamp(96px,13vw,128px)}
+/* Fondo estrellado en toda la pantalla de fiestas: fijo, detrás del contenido */
+.fondo-fiestas{position:fixed;inset:0;z-index:-1;pointer-events:none;display:none}
+html[data-cat="fiestas"] .fondo-fiestas{display:block}
+.fondo-fiestas .ch{width:calc(var(--s) * .5px)}
+.fondo-fiestas .pt{width:5px;height:5px;opacity:.75}
+.fx{position:relative;overflow:hidden;background:var(--fverde);border-top:0;color:var(--blanco);box-shadow:0 22px 44px -26px rgba(60,80,60,.6)}
+.fx>*:not(.fdeco){position:relative;z-index:1}
+.fx-tit{color:var(--blanco)}
+.fx-tit b{color:var(--oro)}
+.fx-num{color:var(--blanco);font-weight:300}
+.fx-nom{color:var(--oro)}
+.fx-lim{color:var(--blanco)}
+.fx-dia+.fx-dia{border-left-color:rgba(255,255,255,.28)}
+.fx-quedan{background:rgba(255,255,255,.16);color:var(--blanco)}
+.fx-quedan.pronto{background:var(--oro);color:#4A3A2A}
+.fx-dia.cerrado .fx-num,.fx-dia.cerrado .fx-nom,.fx-dia.cerrado .fx-lim{color:rgba(255,255,255,.55)}
+.fx-notas{border-top-color:rgba(255,255,255,.28);color:var(--blanco)}
+.fx-notas svg{color:var(--oro)}
+.fc-aviso{position:relative;overflow:hidden;background:var(--fverde);border:0;color:var(--blanco);padding:14px clamp(14px,2.5vw,22px)}
+.fc-aviso>*:not(.fdeco){position:relative;z-index:1}
+/* Estrellitas del aviso: ubicadas para no tapar texto ni botón */
+.fc-aviso .fdeco .ch{width:var(--w,20px)}
+.fc-aviso .s1{--w:34px;left:calc(100% - 20px);top:20px}
+.fc-aviso .s2{--w:22px;left:14px;top:calc(100% - 12px)}
+.fc-aviso .s3{--w:18px;left:72%;top:10px}
+.fc-aviso .s4{--w:20px;left:calc(100% - 14px);top:calc(100% - 12px)}
+@media (min-width:641px){.fc-aviso .s1{--w:34px;left:78%;top:30%}.fc-aviso .s2{--w:22px;left:84%;top:80%}.fc-aviso .s3{--w:16px;left:73%;top:78%}.fc-aviso .s4{--w:14px;left:60%;top:16%}}
+.fc-foto{background:none!important;width:54px;height:auto;color:var(--blanco)}
+.fc-foto svg{display:block;width:100%;height:auto}
+.fc-txt strong{color:var(--blanco);font-weight:500}
+.fc-txt span{color:var(--crema)}
+.fc-btn{background:transparent!important;border:1px solid rgba(255,255,255,.85);color:var(--blanco)}
+.fc-aviso:hover .fc-btn{background:var(--blanco)!important;color:#6E826F}
+.fd-aviso{background:var(--fverde);border-left:0;color:var(--blanco)}
+.fd-aviso strong,.fd-aviso .ok strong{color:var(--oro)}
+.fd-aviso small{color:var(--crema)}
+.fd-cerrar{background:transparent;border-color:rgba(255,255,255,.6);color:var(--blanco)}
+nav.indice ul a[href="#fiestas"],#menu-carta a[href="#fiestas"]{background:var(--fverde)!important;color:var(--blanco)!important}
+nav.indice ul a[href="#fiestas"]::before,#menu-carta a[href="#fiestas"]::before{content:"✦";color:var(--oro);margin-right:7px;letter-spacing:0}
+#co-fechas.dias-fiesta button[aria-pressed="true"]{background:var(--fverde);border-color:var(--fverde-plano)}
+.caja-tam button[aria-pressed="true"]{background:var(--fverde);border-color:var(--fverde-plano)}
+.caja-tam button[aria-pressed="true"] span{color:var(--oro)}
+.caja-agregar{background:var(--fverde)}
 </style>
 
+<a class="fc-barra solo-inicio" id="fiestas-barra" href="#fiestas" hidden></a>
 <header class="portada solo-inicio">
   <h1 class="solo-lector">Gusto Casero · Panadería y pastelería artesanal en Montevideo</h1>
   <div class="barra-top">
@@ -925,11 +1078,14 @@ html.modo-fiestas .cat-aside h2,html.modo-fiestas .cat-aside .ilus{color:var(--s
   </div>
 </header>
 
-<div class="wrap solo-inicio fiestas-wrap" id="fiestas-wrap" hidden><div class="fiestas-cartel" id="fiestas-cartel"></div></div>
+<section class="fiestas-home fb solo-inicio" id="fiestas-home" hidden aria-label="Pedidos para las fiestas">
+  <div class="wrap" id="fb-in"></div>
+</section>
 
 <section class="destacados solo-inicio" id="destacados" aria-labelledby="dest-tit">
   <div class="wrap">
     <div class="dest-head"><span class="eyebrow">Elegí una categoría</span><h2 id="dest-tit">Nuestra carta</h2></div>
+    <div class="fa" id="fiestas-dest" hidden></div>
     <ul class="dest-lista" id="dest-lista"></ul>
   </div>
 </section>
@@ -948,7 +1104,6 @@ html.modo-fiestas .cat-aside h2,html.modo-fiestas .cat-aside .ilus{color:var(--s
   </div>
 </section>
 
-<div class="fiestas-portada solo-carta" id="fiestas-portada"></div>
 <nav class="indice solo-carta" aria-label="Categorías">
   <div class="wrap">
     <a class="volver" href="#inicio" aria-label="Volver al inicio"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
@@ -1037,7 +1192,6 @@ html.modo-fiestas .cat-aside h2,html.modo-fiestas .cat-aside .ilus{color:var(--s
 <use xlink:href="#l1-glyph-8-5" x="613.142965" y="284.711422" />
 </g>
 </svg></a>
-    <span class="nav-fiestas">Menú de fiestas</span>
     <ul id="indice"></ul>
     <button type="button" class="menu-btn" aria-controls="menu" aria-expanded="false" aria-label="Menú"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
@@ -1046,12 +1200,18 @@ html.modo-fiestas .cat-aside h2,html.modo-fiestas .cat-aside .ilus{color:var(--s
 <div class="wrap solo-carta pasos-wrap">
   <div class="pasos-barra" role="note" aria-label="Cómo hacer tu pedido">
     <span class="pasos-tit">Cómo pedir</span>
-    <ol>
+    <ol id="pasos-lista">
       <li><b>1</b><span><strong>Elegí</strong> tocá un producto y sumalo</span></li>
       <li><b>2</b><span><strong>Completá</strong> día y horario</span></li>
       <li><b>3</b><span><strong>Enviá</strong> el pedido por WhatsApp</span></li>
     </ol>
   </div>
+</div>
+<div class="wrap solo-carta fc-wrap" id="fc-wrap" hidden>
+  <a class="fc-aviso" href="#fiestas"><span class="fc-foto" id="fc-foto" aria-hidden="true"></span><span class="fc-txt"><strong id="fc-tit"></strong><span id="fc-sub"></span></span><span class="fc-btn">Ver menú <span aria-hidden="true">&#8594;</span></span></a>
+</div>
+<div class="wrap solo-carta fd-wrap" id="fd-wrap" hidden>
+  <div class="fd-aviso" role="status" aria-live="polite"><div id="fd-txt"></div><button type="button" class="fd-cerrar" id="fd-cerrar" aria-label="Cerrar aviso">×</button></div>
 </div>
 
 <main class="wrap solo-carta" id="catalogo"></main>
@@ -1062,7 +1222,6 @@ html.modo-fiestas .cat-aside h2,html.modo-fiestas .cat-aside .ilus{color:var(--s
     <div class="menu-head"><a class="menu-logo" href="#inicio" aria-label="Inicio"></a><button type="button" class="menu-cerrar" aria-label="Cerrar menú">×</button></div>
     <nav class="menu-nav" aria-label="Menú principal">
       <a class="menu-grande" href="#inicio">Inicio</a>
-      <a class="menu-grande menu-fiestas" href="#fiestas" id="menu-fiestas" hidden>Menú de fiestas</a>
       <div class="menu-grupo"><span class="menu-eti">La carta</span><div id="menu-carta"></div></div>
       <a class="menu-grande" href="#eventos" data-modal="eventos">Propuesta para tu evento</a>
       <a class="menu-grande" href="#historia" data-modal="historia">Nuestra historia</a>
@@ -1126,7 +1285,7 @@ html.modo-fiestas .cat-aside h2,html.modo-fiestas .cat-aside .ilus{color:var(--s
 <div class="pedido" id="pedido" hidden>
   <div class="wrap">
     <div class="res">
-      <span class="eyebrow">Tu pedido</span>
+      <span class="eyebrow" id="p-eti">Tu pedido</span>
       <div class="tot"><strong id="p-cant">0</strong> <span id="p-word">productos</span> · <strong id="p-total">$0</strong></div>
       <div class="lista" id="p-lista"></div>
     </div>
@@ -1165,6 +1324,7 @@ html.modo-fiestas .cat-aside h2,html.modo-fiestas .cat-aside .ilus{color:var(--s
             <p>Los pedidos para el mismo día se coordinan <b>por WhatsApp</b>, según disponibilidad. Tocá el botón: se abre WhatsApp con tu pedido ya escrito y te confirmamos si es posible agendarlo para <span id="co-hoy-dia">hoy</span>.</p>
             <a id="co-hoy-wa" href="https://wa.me/59898747114" target="_blank" rel="noopener">Consultar disponibilidad por WhatsApp</a>
           </div>
+          <p class="ayuda" id="co-fechas-nota" hidden></p>
           <p class="err" id="e-fecha" hidden>Elegí una fecha.</p>
         </fieldset>
         <fieldset class="campo">
@@ -1176,7 +1336,7 @@ html.modo-fiestas .cat-aside h2,html.modo-fiestas .cat-aside .ilus{color:var(--s
           <legend>Forma de pago</legend>
           <div class="chips" id="co-pago"><button type="button" data-p="Transferencia" aria-pressed="false">Transferencia</button><button type="button" data-p="Efectivo al retirar" aria-pressed="false">Efectivo al retirar</button><button type="button" data-p="Tarjeta al retirar" aria-pressed="false">Tarjeta al retirar</button></div>
           <p class="err" id="e-pago" hidden>Elegí cómo vas a pagar.</p>
-          <p class="co-nota" id="co-pago-nota" hidden>Para confirmar tu pedido de fiestas tiene que quedar pago antes del retiro.</p>
+          <p class="ayuda" id="co-pago-nota" hidden>Los pedidos de fiestas se confirman con el pago hecho: por transferencia o pasando por el local a pagarlo.</p>
         </fieldset>
         <p class="co-aviso" id="co-aviso" hidden>Para pedidos con 24 horas de anticipación o menos, vas a recibir una confirmación nuestra por WhatsApp.</p>
         <p class="co-local">Retiro en el local: Solano García 2405.</p>
@@ -1199,7 +1359,7 @@ html.modo-fiestas .cat-aside h2,html.modo-fiestas .cat-aside .ilus{color:var(--s
         <p class="comp-est" id="co-comp-est" aria-live="polite" hidden></p>
         <button type="button" class="comp-sin" id="co-comp-sin" hidden>No puedo subirlo, lo mando por WhatsApp</button>
       </div>
-      <div class="cuenta" id="co-local"><p class="cuenta-tit">Pago en el local</p><p class="pg-local">Solano García 2405<br>Martes a sábado, de 9 a 19 h</p></div>
+      <div class="cuenta" id="co-local"><p class="cuenta-tit">Pago en el local</p><p class="pg-local">Solano García 2405<br>Martes a sábado, de 9 a 19 h<br>Efectivo o tarjeta</p></div>
       <p class="co-aviso" id="co-pg-aviso"></p>
     </div>
     <div class="co-foot">
@@ -1415,7 +1575,8 @@ html.modo-fiestas .cat-aside h2,html.modo-fiestas .cat-aside .ilus{color:var(--s
 
 <div class="visor" id="visor" hidden><figure style="margin:0"><img id="visor-img" alt=""><p id="visor-txt"></p></figure><button type="button" id="visor-cerrar" aria-label="Cerrar">×</button></div>
 
-<template id="ilus"><div data-ilus="croissant"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="312.0 448.0 158.0 104.0"><defs /><path fill="none" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-opacity="1" stroke-miterlimit="10" d="M -0.00173384 -0.000628543 C -0.00173384 -0.000628543 -19.818776 6.057512 -9.724482 -23.857734 C 0.3659 -53.765159 20.789147 -40.338692 20.37067 -15.5977 C 19.963926 8.106876 14.621499 21.842312 7.706849 18.533605 C 0.00999917 14.849442 24.445933 -51.473312 50.829545 -44.777678 C 77.627724 -37.976448 62.034563 50.858028 24.958274 35.78503 C 8.2583 28.995532 8.833217 19.002925 8.833217 19.002925 " transform="matrix(0.998785, 0, 0, -0.998785, 335.532982, 496.983747)" />
+<div class="fondo-fiestas" id="fondo-fiestas"></div>
+<template id="ilus"><div data-ilus="arbol"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 595"><path fill="currentColor" fill-rule="evenodd" d="M184.7 582.1C183.8 582.1 180.2 581.8 176.7 581.6C168.0 581.2 155.1 579.8 149.0 578.7C121.3 573.7 108.1 567.2 103.7 556.3C102.7 553.7 102.6 546.7 103.5 544.2C104.5 541.3 106.6 537.2 107.9 535.5C109.5 533.5 111.1 533.0 111.7 534.5C112.1 535.2 112.0 535.5 110.9 537.1C108.2 541.1 107.3 543.0 106.2 547.4C105.7 549.4 105.7 549.8 106.1 552.3C107.5 559.8 113.8 565.2 126.0 569.6C131.4 571.5 140.6 573.8 146.8 574.8C148.5 575.1 151.1 575.5 152.7 575.8C158.0 576.7 166.6 577.6 176.5 578.4C188.2 579.3 219.9 578.9 233.0 577.6C234.9 577.5 238.2 577.2 240.3 577.0C251.8 576.0 274.1 572.8 283.3 570.8C284.5 570.6 286.8 570.1 288.3 569.8C292.0 569.1 301.3 566.9 303.8 566.2C304.9 565.9 306.6 565.4 307.5 565.2C311.2 564.2 324.2 560.1 327.0 559.0C349.2 550.0 359.8 542.2 361.9 533.2C363.3 527.2 359.1 520.4 349.6 513.5C345.5 510.5 339.8 506.5 337.8 505.3L335.5 503.9L332.7 504.6C321.4 507.5 304.8 510.9 293.5 512.6C286.6 513.7 275.7 515.1 271.5 515.5C270.2 515.6 268.1 515.8 266.8 516.0C261.4 516.7 249.4 517.5 228.8 518.4C218.4 518.8 192.5 518.6 180.2 518.0C167.4 517.4 147.0 516.0 142.0 515.3C140.6 515.2 138.1 514.9 136.3 514.7C124.1 513.3 111.4 511.2 107.7 509.9C99.2 507.0 91.5 500.7 86.9 493.1C85.4 490.7 83.7 485.5 83.7 483.6C83.7 482.7 83.5 482.2 83.1 482.1C82.8 482.0 79.6 483.4 75.1 485.7C63.8 491.4 57.8 493.8 50.1 495.5C47.0 496.2 39.6 496.2 36.8 495.5C27.1 493.2 19.1 484.0 15.1 470.5C9.3 450.7 8.9 433.3 14.0 418.0C15.9 412.4 18.8 406.0 21.0 402.6C23.4 398.8 24.0 398.0 26.2 394.8C27.4 393.0 28.9 391.0 29.5 390.4C39.7 378.8 48.5 371.1 61.2 363.0C66.7 359.5 67.0 359.3 67.0 358.8C67.0 358.6 65.2 356.2 63.1 353.6C60.9 350.9 58.6 348.0 57.8 347.0C57.1 346.1 56.1 344.8 55.6 344.2C54.3 342.6 49.8 335.9 47.7 332.3C42.6 323.8 40.8 319.6 38.8 311.2C37.2 304.5 37.7 295.5 39.9 289.8C44.0 279.1 53.9 269.3 67.7 261.9C69.3 261.0 71.2 260.0 71.9 259.6C73.6 258.7 81.9 255.0 84.8 253.9C86.1 253.4 87.9 252.7 88.8 252.3C90.9 251.5 97.0 249.4 99.0 248.8C101.8 248.0 105.2 247.0 106.8 246.5C107.7 246.3 108.5 245.9 108.7 245.8C108.9 245.6 107.4 243.8 104.4 240.8C98.6 235.0 95.1 230.9 92.3 226.7C91.6 225.7 90.2 223.6 89.2 222.2C82.8 213.1 77.0 203.0 75.8 198.8C74.0 192.8 73.9 191.9 73.9 186.8C73.8 180.3 74.8 176.5 77.9 170.4C82.0 162.4 91.0 154.2 102.6 147.7C111.1 142.9 124.6 137.6 135.5 134.5C136.6 134.2 138.2 133.8 139.2 133.5C140.1 133.2 142.2 132.7 143.8 132.3C145.5 132.0 147.7 131.4 148.7 131.2C149.7 130.9 151.5 130.5 152.8 130.2C157.5 129.2 158.8 128.9 159.4 128.8C159.8 128.7 159.9 127.9 160.1 124.9C160.3 120.9 160.9 118.7 162.8 115.2C172.0 97.4 204.9 87.5 231.5 94.5C239.3 96.6 249.7 101.6 253.3 105.0C254.3 106.0 254.2 107.4 252.9 107.8C252.2 108.1 251.7 107.9 249.3 106.3C234.2 96.3 216.4 93.2 197.7 97.1C186.8 99.4 176.8 104.3 170.6 110.4C166.1 114.9 163.8 119.3 163.4 124.3C163.3 126.7 163.3 126.9 164.0 127.4C164.4 127.7 164.9 127.9 165.0 127.8C165.4 127.6 181.6 125.4 187.8 124.7C199.8 123.5 201.5 123.3 209.2 123.0C213.4 122.8 217.2 122.6 217.7 122.5C218.1 122.4 226.2 122.4 235.7 122.4C245.1 122.4 253.5 122.4 254.3 122.4C255.2 122.3 256.9 122.5 258.2 122.6C259.4 122.8 262.7 123.1 265.3 123.2C273.6 123.5 285.4 124.7 292.8 126.0C297.4 126.8 305.6 128.6 307.7 129.2C308.5 129.4 310.1 129.9 311.2 130.2C313.1 130.7 316.6 131.9 319.5 132.9C320.2 133.2 321.0 133.5 321.1 133.7C321.3 133.9 321.7 134.0 322.0 134.0C322.3 134.0 324.4 134.9 326.6 136.0C339.6 142.4 346.4 150.7 346.3 160.3C346.3 168.3 340.3 175.7 332.5 177.3C331.4 177.5 329.5 177.9 328.3 178.2C325.6 178.8 320.7 179.6 318.2 179.8C317.1 180.0 314.6 180.3 312.7 180.5C305.2 181.5 292.5 182.1 282.8 181.9C264.1 181.5 248.5 179.6 233.2 175.6C231.2 175.1 229.1 174.6 228.7 174.5C227.1 174.1 220.8 172.3 219.7 171.8C219.0 171.6 216.9 170.8 215.0 170.2C210.8 168.7 206.0 166.9 204.2 166.0C203.4 165.7 201.9 165.0 200.7 164.5C198.4 163.5 191.7 160.1 191.2 159.7C191.0 159.5 189.6 158.8 188.0 158.0C184.1 156.0 176.5 150.9 172.6 147.7C167.7 143.6 163.3 138.0 161.8 133.9C161.1 132.0 160.8 131.9 157.9 132.5C135.5 137.3 122.6 141.5 109.1 148.2C91.6 156.9 81.5 166.9 77.9 178.9C77.3 181.1 77.2 182.3 77.2 186.7C77.2 194.1 78.2 197.6 82.4 205.0C85.9 211.1 90.2 218.0 93.0 222.0C101.0 233.4 112.2 244.8 115.0 244.2C115.5 244.1 118.2 243.5 121.2 242.7C126.1 241.5 129.8 240.7 135.5 239.5C136.8 239.2 138.4 238.8 139.2 238.6C139.9 238.5 141.8 238.1 143.5 237.8C145.2 237.6 147.8 237.1 149.3 236.8C150.9 236.5 153.1 236.1 154.2 236.0C155.3 235.8 156.9 235.5 157.8 235.4C158.8 235.2 161.6 234.7 164.2 234.3C166.7 233.9 169.8 233.5 171.0 233.3C173.0 233.0 174.6 232.8 185.2 231.5C187.4 231.2 191.6 230.8 194.5 230.5C197.4 230.2 201.4 229.9 203.3 229.7C225.6 227.6 269.8 228.3 290.2 231.0C291.4 231.2 293.6 231.4 294.8 231.5C296.1 231.6 298.5 231.9 300.2 232.2C301.8 232.5 304.5 232.9 306.2 233.2C307.8 233.4 310.2 233.8 311.5 234.0C318.1 235.1 319.3 235.3 319.6 235.5C319.8 235.6 320.9 235.8 322.0 236.0C326.8 236.7 328.7 237.2 339.2 239.7C346.7 241.5 355.8 244.1 360.2 245.7C361.6 246.2 364.9 247.4 367.5 248.3C378.1 252.1 386.0 255.7 390.3 258.7C397.7 263.9 404.9 274.2 408.0 283.8C409.6 289.0 409.8 290.6 409.8 297.7C409.8 306.6 409.1 309.7 405.2 316.5C399.9 325.8 388.0 334.5 375.3 338.1C374.1 338.4 372.4 338.9 371.5 339.2C368.2 340.2 364.9 340.9 358.1 342.1C355.7 342.6 355.0 342.8 355.4 343.2C355.7 343.5 359.0 344.7 360.5 345.0C362.3 345.5 370.2 348.5 376.5 351.1C383.3 354.0 395.8 360.5 397.8 362.3C398.2 362.6 399.2 363.3 400.0 363.8C409.6 369.9 421.6 381.7 427.1 390.5C431.3 397.2 432.9 400.5 434.6 406.2C436.6 412.5 436.7 413.5 436.9 420.5C437.1 428.0 436.7 431.4 434.6 437.7C429.4 453.6 415.2 468.6 394.0 480.7C391.7 482.0 389.3 483.3 388.7 483.7C384.3 486.2 370.6 492.3 364.3 494.5C363.1 494.9 360.7 495.8 358.8 496.5C354.8 498.0 347.9 500.3 343.9 501.5C342.1 502.0 341.0 502.5 341.0 502.8C341.0 503.1 342.5 504.3 344.4 505.6C360.3 516.3 365.8 523.1 365.2 531.6C365.0 535.1 364.2 537.5 362.2 540.6C359.6 544.6 353.4 549.8 347.1 553.5C338.9 558.2 321.0 565.2 309.8 568.0C307.6 568.5 305.5 569.1 305.0 569.3C304.5 569.5 303.0 569.8 301.5 570.2C300.0 570.5 298.2 570.9 297.3 571.2C295.6 571.7 280.9 574.8 277.7 575.3C271.7 576.4 269.3 576.7 262.8 577.7C250.5 579.4 243.3 580.2 230.7 581.1C216.8 582.2 193.0 582.7 184.7 582.1ZM234.2 514.8C249.0 514.2 257.5 513.6 268.0 512.5C280.8 511.1 293.8 509.3 302.8 507.7C304.8 507.3 307.3 506.8 308.3 506.7C309.3 506.5 311.2 506.1 312.5 505.9C328.3 502.4 330.1 502.0 329.9 501.2C329.8 500.6 321.6 496.6 315.7 494.2C302.9 489.0 286.1 484.1 272.0 481.5C270.4 481.2 268.3 480.9 267.3 480.7C263.2 479.9 255.2 478.7 251.0 478.2C248.5 477.9 244.8 477.4 242.8 477.2C229.7 475.5 200.5 473.2 176.5 472.0C173.4 471.8 168.5 471.6 165.7 471.4C162.8 471.2 156.7 470.8 152.0 470.5C147.3 470.2 140.8 469.8 137.6 469.5C130.9 468.9 111.9 468.8 108.5 469.3C107.4 469.5 105.5 469.8 104.3 470.0C103.1 470.1 101.8 470.4 101.5 470.6C101.1 470.8 100.2 471.0 99.5 471.1C97.4 471.5 92.3 474.1 90.6 475.6C84.9 480.7 86.3 488.8 94.1 496.9C100.7 503.7 106.3 506.8 114.7 508.2C116.4 508.5 118.6 508.8 119.5 509.0C121.4 509.4 126.9 510.1 133.0 510.8C135.3 511.1 138.4 511.5 140.0 511.6C149.7 512.8 163.2 513.9 171.2 514.2C173.5 514.3 175.9 514.4 176.5 514.5C177.0 514.6 180.8 514.8 184.8 514.9C188.9 515.0 192.2 515.1 192.3 515.2C192.7 515.5 224.2 515.3 234.2 514.8ZM339.1 499.4C340.3 499.0 342.7 498.2 344.7 497.7C358.7 493.4 370.4 488.9 382.6 482.9C406.0 471.4 421.0 458.3 428.9 442.7C432.8 434.9 434.5 425.9 433.7 417.6C433.3 414.0 431.4 405.9 430.5 404.5C430.3 404.1 429.9 403.1 429.5 402.2C426.3 393.3 417.8 382.3 407.0 373.3C404.2 370.9 398.2 366.4 396.1 365.2C395.2 364.6 393.3 363.5 391.8 362.6C382.7 357.0 370.8 351.9 353.8 346.5C346.4 344.0 344.4 343.6 341.5 343.7C339.1 343.8 339.0 343.8 338.1 342.7C337.1 341.6 336.6 341.4 329.5 339.9C319.3 337.6 312.0 336.2 308.0 335.7C306.8 335.5 303.7 335.1 301.2 334.7C289.7 333.0 284.2 332.3 274.0 331.5C270.8 331.2 267.4 330.9 266.5 330.8C264.0 330.6 251.7 330.0 239.1 329.7C225.7 329.3 194.5 330.0 184.4 331.0C182.4 331.2 178.7 331.5 176.2 331.7C166.1 332.4 152.9 333.8 150.3 334.3C149.5 334.5 147.7 334.8 146.3 335.0C141.7 335.7 137.7 336.4 131.0 338.0C129.3 338.4 127.3 338.9 126.7 339.0C125.3 339.3 121.4 340.4 118.2 341.3C116.9 341.7 115.4 342.2 114.8 342.3C109.1 343.9 93.7 349.7 88.0 352.4C75.9 358.1 69.1 361.8 61.5 366.9C58.2 369.0 56.3 370.4 51.3 374.1C44.6 379.0 35.3 388.3 29.8 395.4C25.2 401.4 19.7 411.2 18.0 416.7C17.6 417.7 17.1 419.4 16.7 420.5C16.3 421.6 15.7 423.5 15.5 424.7C15.0 426.7 14.8 427.8 14.0 433.3C12.5 444.1 15.3 462.2 20.3 474.8C24.5 485.4 31.7 491.8 40.2 492.7C43.2 493.0 48.6 492.5 51.3 491.8C60.2 489.2 62.0 488.5 75.2 481.9C84.0 477.5 85.2 476.8 86.4 475.1C89.8 470.4 97.6 467.3 109.7 466.0C115.9 465.4 128.7 465.5 138.5 466.3C151.2 467.3 164.9 468.2 175.5 468.7C196.8 469.6 231.1 472.2 245.2 474.0C253.8 475.1 255.3 475.3 261.8 476.4C269.0 477.5 272.2 478.1 282.2 480.4C291.0 482.3 292.5 482.7 293.8 483.1C294.6 483.4 296.4 483.9 297.8 484.4C307.6 487.1 322.0 492.8 329.8 497.0C331.5 497.9 333.4 498.9 334.2 499.3C335.8 500.2 336.6 500.2 339.1 499.4ZM71.9 356.7C72.5 356.0 84.6 350.2 90.9 347.5C98.5 344.2 107.6 341.0 117.5 338.2C118.4 337.9 120.1 337.4 121.3 337.0C124.7 336.0 133.1 334.1 137.7 333.2C138.9 332.9 140.6 332.6 141.5 332.4C142.4 332.2 144.7 331.8 146.5 331.5C148.3 331.2 150.7 330.8 151.7 330.7C152.7 330.5 155.1 330.2 157.0 330.0C158.9 329.8 161.8 329.5 163.5 329.3C165.2 329.2 169.5 328.8 173.2 328.5C209.5 325.7 238.0 325.5 270.2 327.8C274.2 328.1 277.7 328.4 278.0 328.5C278.3 328.6 280.3 328.8 282.5 329.0C287.1 329.4 294.2 330.2 297.2 330.6C298.3 330.8 300.9 331.2 303.0 331.5C305.1 331.8 308.1 332.3 309.7 332.5C312.1 333.0 314.5 333.4 325.0 335.5C326.2 335.7 328.2 336.2 329.5 336.5C330.8 336.8 332.9 337.2 334.2 337.5C335.4 337.8 336.9 338.1 337.5 338.3C343.9 340.4 346.1 340.4 357.5 338.9C359.3 338.6 361.5 338.2 362.3 338.0C363.2 337.8 364.5 337.5 365.3 337.3C366.2 337.1 367.5 336.8 368.3 336.7C370.0 336.4 373.4 335.3 377.5 333.7C388.6 329.6 396.5 323.8 401.4 316.2C406.1 308.9 407.7 300.9 406.3 291.1C405.5 285.5 401.6 276.2 398.2 271.5C392.1 263.4 388.2 260.4 377.2 255.7C371.4 253.2 365.3 250.9 358.8 248.8C352.9 246.9 351.8 246.6 346.8 245.1C339.2 242.9 319.6 238.6 311.7 237.3C310.7 237.1 309.0 236.9 308.0 236.7C307.0 236.5 303.9 236.0 301.2 235.7C286.2 233.7 275.9 232.8 258.7 232.0C250.2 231.5 222.2 231.8 215.2 232.3C212.8 232.5 208.4 232.8 205.5 233.0C202.6 233.2 198.6 233.5 196.7 233.7C194.7 233.8 190.8 234.2 187.8 234.5C184.9 234.8 180.9 235.2 179.0 235.5C177.1 235.8 174.4 236.1 173.0 236.3C167.5 237.1 160.6 238.2 154.0 239.3C145.8 240.8 144.7 241.0 141.8 241.6C140.2 242.0 137.0 242.7 134.7 243.1C132.4 243.6 129.5 244.2 128.3 244.5C117.7 247.0 111.6 248.6 108.2 249.6C106.0 250.2 103.5 250.9 102.7 251.2C100.1 251.9 91.4 255.0 86.5 256.9C59.1 267.8 44.5 280.5 41.5 296.5C39.4 307.7 44.3 322.7 55.2 337.8C55.8 338.6 56.7 339.9 57.4 340.8C58.0 341.7 59.1 343.1 59.8 344.1C60.6 345.0 61.7 346.5 62.3 347.3C63.9 349.5 67.9 354.2 69.3 355.8C70.5 357.0 71.2 357.3 71.9 356.7ZM303.3 178.0C304.9 177.8 308.0 177.5 310.3 177.3C312.6 177.1 315.4 176.8 316.5 176.7C317.6 176.5 319.6 176.2 321.0 176.0C333.4 174.1 335.7 173.3 338.7 170.1C341.2 167.4 342.0 165.8 342.7 163.0C343.5 159.7 343.5 158.9 342.6 156.1C340.1 148.7 333.8 142.9 322.8 138.0C317.1 135.5 316.3 135.2 308.5 132.8C306.1 132.1 299.6 130.7 296.5 130.2C295.0 129.9 292.9 129.6 291.8 129.4C285.4 128.3 278.3 127.4 267.0 126.4C259.2 125.8 222.2 125.4 214.2 126.0C211.2 126.2 206.5 126.5 203.7 126.7C187.2 127.7 164.7 130.8 164.7 131.9C164.7 132.8 168.3 138.5 170.3 140.7C174.9 145.9 177.8 148.1 191.0 155.8C194.5 157.9 201.4 161.2 207.0 163.5C208.2 164.0 209.5 164.5 209.8 164.7C216.7 167.9 237.0 173.7 246.8 175.1C247.6 175.3 249.4 175.6 251.0 175.8C258.9 177.1 267.3 178.0 275.8 178.3C283.2 178.6 299.2 178.5 303.3 178.0Z"/><polygon class="estrella" points="227.0,12.0 235.8,35.9 261.2,36.9 241.3,52.6 248.2,77.1 227.0,63.0 205.8,77.1 212.7,52.6 192.8,36.9 218.2,35.9" fill="none" stroke="#D9BA7C" stroke-width="4" stroke-linejoin="round"/></svg></div><div data-ilus="croissant"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="312.0 448.0 158.0 104.0"><defs /><path fill="none" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-opacity="1" stroke-miterlimit="10" d="M -0.00173384 -0.000628543 C -0.00173384 -0.000628543 -19.818776 6.057512 -9.724482 -23.857734 C 0.3659 -53.765159 20.789147 -40.338692 20.37067 -15.5977 C 19.963926 8.106876 14.621499 21.842312 7.706849 18.533605 C 0.00999917 14.849442 24.445933 -51.473312 50.829545 -44.777678 C 77.627724 -37.976448 62.034563 50.858028 24.958274 35.78503 C 8.2583 28.995532 8.833217 19.002925 8.833217 19.002925 " transform="matrix(0.998785, 0, 0, -0.998785, 335.532982, 496.983747)" />
 <path fill="none" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-opacity="1" stroke-miterlimit="10" d="M 0.00124094 -0.000697263 C 0.00124094 -0.000697263 12.117522 20.043183 25.880334 -2.343387 C 26.963681 -4.103337 28.000097 -5.94933 28.981758 -7.857898 C 40.472279 -30.209269 44.520165 -61.024045 29.736581 -62.349874 C 17.440394 -63.448866 14.8826 -55.470424 14.8826 -55.470424 " transform="matrix(0.998785, 0, 0, -0.998785, 384.096417, 466.968054)" />
 <path fill="none" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-opacity="1" stroke-miterlimit="10" d="M 0.00125796 0.000501833 C 0.00125796 0.000501833 5.159868 13.771136 15.434068 12.304511 C 25.712178 10.837885 38.712345 -33.37598 22.775016 -32.288722 C 14.206013 -31.702072 17.166641 -4.38373 32.134042 -4.027829 C 37.456914 -4.211646 42.228335 -10.449693 36.905463 -17.790641 " transform="matrix(0.998785, 0, 0, -0.998785, 413.041712, 474.816907)" />
 </svg></div><div data-ilus="bagel"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="650.0 218.0 156.0 146.0"><defs /><path fill="none" stroke-width="0.75" stroke-linecap="butt" stroke-linejoin="miter" stroke="currentColor" stroke-opacity="1" stroke-miterlimit="10" d="M -0.00048389 -0.000897285 C 1.004643 -2.554781 -4.271297 -7.025055 -11.78433 -9.985683 C -19.301274 -12.94631 -26.208101 -13.274835 -27.217139 -10.720951 C -28.222267 -8.167067 -22.946326 -3.696793 -15.429383 -0.736165 C -7.91635 2.224462 -1.005611 2.556897 -0.00048389 -0.000897285 Z M -0.00048389 -0.000897285 " transform="matrix(0.998785, 0, 0, -0.998785, 735.230952, 260.913166)" />
@@ -1562,87 +1723,103 @@ const fmt=n=>"$"+n.toLocaleString("es-UY");
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const ilus=document.getElementById("ilus").content;
 const pedido=new Map();
-let fechaSel=null,horaSel=null,pagoSel=null,consultaSel=null;
+let html="",idx="";
 const GRUPOS={dulces:1};
-C.forEach(c=>{if(GRUPOS[c.id]){const g=c.items[0];c.items=g.v.map((v,j)=>{const vf=VAR[c.id+"|"+v[0]];return{n:v[0],u:g.u,v:[[v[0],v[1]]],k:`${c.id}-0-${j}`,et:`${g.n}: ${v[0]}`,foto:vf?`dulce-${vf}`:null}})}});
-
 /* ── FIESTAS ──────────────────────────────────────────────
-   Desde "desde" hasta "hasta" (sin incluir) aparece el cartel de fiestas en el inicio y "Menú de fiestas" en el menú.
-   Cada día de fiestas: fecha, nombre, hasta cuándo se puede pedir (cierre) y franjas de retiro (11 = de 11 a 12 h).
-   En el calendario de siempre esos días no se pueden elegir: llevan al menú de fiestas.
-   Si se agota la disponibilidad antes, agregar agotado:true en ese día y se dejan de tomar pedidos.
-   Link directo al menú de fiestas: https://gustocasero.com.uy/#fiestas */
+   Entre "desde" y "hasta" (sin incluir) aparecen el cartel en el inicio, la entrada «Fiestas» en el menú y la pantalla
+   https://gustocasero.com.uy/#fiestas. Para verlo antes de tiempo: https://gustocasero.com.uy/?fiestas#fiestas
+   Cada día: fecha, nombre, hasta cuándo se toman pedidos (cierre) y franjas de retiro (11 = de 11 a 12 h).
+   Si se agota antes, poner agotado:true en ese día y se dejan de tomar pedidos para él.
+   Solo retiro en el local. El pedido se confirma con el pago hecho (transferencia + comprobante, o pago en el local). */
 const FIESTAS={
  desde:"2026-11-26",
  hasta:"2027-01-01",
+ /* Cómo se anuncia en el inicio: "A" tarjeta destacada en «Nuestra carta», "B" franja de color, "C" aviso fino arriba de todo */
+ cartel:"B",
  dias:[
-  {f:"2026-12-24",nombre:"Nochebuena",cierre:"2026-12-22T19:00",horas:[11,12,13,14,15]},
-  {f:"2026-12-31",nombre:"Fin de Año",cierre:"2026-12-29T19:00",horas:[11,12,13,14,15]}
- ],
- carta:[]
+  {f:"2026-12-24",nombre:"Nochebuena",titulo:"Navidad",cierre:"2026-12-22T19:00",horas:[11,12,13,14,15]},
+  {f:"2026-12-31",nombre:"Fin de Año",titulo:"Fin de Año",cierre:"2026-12-29T19:00",horas:[11,12,13,14,15]}
+ ]
 };
-/* Menú de fiestas: se arma con productos de la carta (mismos precios y fotos).
+/* Días con el local cerrado: no se pueden elegir ni en la carta ni en Desayunos */
+const CERRADOS=["2026-12-25","2027-01-01"];
+/* Desayunos no entrega en los días de fiestas ni en los cerrados */
+const sinDesayuno=k=>CERRADOS.includes(k)||!!FIESTAS.dias.find(x=>x.f===k);
+/* Menú de fiestas: productos de la carta (mismos precios y fotos) más los especiales.
    tomar("categoría de la carta","producto",["variedades que se incluyen"]) — sin variedades = todas. */
-function tomar(cat,n,vs){const c=C.find(x=>x.id===cat),p=c&&c.items.find(x=>x.n===n);if(!p)return null;const q={...p};if(vs)q.v=p.v.filter(v=>vs.includes(v[0]));return q}
-FIESTAS.carta=[
- {id:"f-picada",base:"picada",nombre:"Tablas de picada",ilus:"bagel",intro:"",items:[tomar("picada","Tabla chica"),tomar("picada","Tabla grande")]},
- {id:"f-pitas",base:"panaderia",nombre:"Pitas",ilus:"croissant",intro:"",items:[tomar("panaderia","Pitas")]},
- {id:"f-dulces",base:"tortas",nombre:"Para el postre",ilus:"torta",intro:"",items:[{...tomar("tortas","Pavlova",["28 cm"]),lado:0,n:"Pavlova",u:"Grande · 28 cm"},
-   {n:"Panettone",v:[["Panettone",790]]},
-   {n:"Budín inglés",v:[["Budín inglés",600]]}]},
- {id:"f-indiv",base:"dulces",nombre:"Postres individuales",ilus:"tarta",intro:"Versiones individuales de nuestras tartas y tortas.",items:[...C.find(x=>x.id==="dulces").items]}
-].map(c=>({...c,items:c.items.filter(Boolean)}));
-let modo="carta",guardC=new Map(),guardF=new Map(),iniciado=false;
+function tomar(cat,n,vs){const c=C.find(x=>x.id===cat),p=c&&c.items.find(x=>x.n===n);if(!p)return null;const q={...p,b:cat};if(vs)q.v=p.v.filter(v=>vs.includes(v[0]));return q}
+FOTOS["fiestas|Budín inglés"]=["fiestas-budin-ingles-entero","fiestas-budin-ingles"];
+const MENU_FIESTAS=[
+ tomar("picada","Tabla chica"),
+ tomar("picada","Tabla grande"),
+ tomar("panaderia","Pitas"),
+ {...tomar("tortas","Pavlova",["28 cm"]),lado:0,u:"Grande · 28 cm"},
+ /* PENDIENTE: foto del Panettone (va en fotos/). */
+ {n:"Panettone",v:[["Panettone",790]]},
+ {n:"Budín inglés",v:[["Budín inglés",600]]},
+ /* Postres individuales en caja de 6 o de 12, mezclando variedades (sin mínimo por variedad). Precio por unidad: pu.
+    Selección de variedades para las fiestas (mismos nombres que en la carta). */
+ {n:"Postres individuales",caja:1,tam:[6,12],pu:165,
+  variedades:["Lemon pie","Crema pastelera y frutos rojos","Pavlova","Havannet","Crema de naranja y ganache de chocolate belga","Cheesecake de maracuyá"]}
+].filter(Boolean);
 const DIASL=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+const verFiestas=new URLSearchParams(location.search).has("fiestas");
 const aFecha=k=>{const [y,m,d]=k.split("-").map(Number);return new Date(y,m-1,d,12)};
 const diaF=k=>FIESTAS.dias.find(x=>x.f===k);
 const abierta=x=>!x.agotado&&ahora()<new Date(x.cierre);
-const fiestasActivas=()=>{const t=ahora();return t>=new Date(FIESTAS.desde+"T00:00")&&t<new Date(FIESTAS.hasta+"T00:00")&&FIESTAS.dias.some(abierta)};
 const diasAbiertos=()=>FIESTAS.dias.filter(abierta);
+const enTemporada=()=>{const t=ahora();return (verFiestas||t>=new Date(FIESTAS.desde+"T00:00"))&&t<new Date(FIESTAS.hasta+"T00:00")};
+/* Estética de fiestas: destellos dorados [x %, y %, tamaño en el diseño de 1230 px] y puntitos [x %, y %], como en el cartel «Armá tu mesa» */
+const CH='<svg viewBox="-50 -50 100 100"><path fill="currentColor" d="M0-50C2.6-11 11-2.6 40 0C11 2.6 2.6 11 0 50C-2.6 11-11 2.6-40 0C-11-2.6-2.6-11 0-50Z"/><path stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M-15-15L15 15M15-15L-15 15"/></svg>';
+const FB_CH=[[21.5,12.5,120],[77.8,8.8,64],[70.4,16.2,52],[28.9,24.4,52],[88.8,30,118],[9.6,36.8,112],[93.2,49,46],[85.9,59.3,74],[9.8,55.2,46]];
+const FB_PT=[[35.8,7],[64.2,7.6],[33.3,18.2],[11.4,21],[87.6,16.3],[17.8,28.2],[76.6,23.2],[65.4,25.9],[83.9,40.6],[15.4,47.6],[5.9,63.5],[12.1,69.6],[92.8,66.9]];
+const FX_CH=[[6,18,90],[94,14,70],[90,82,60],[8,86,44]],FX_PT=[[16,8],[84,30],[4,52],[96,58],[22,94],[74,92]];
+const AV_PT=[[66,6],[30,95],[50,4]];
+function deco(ch,pt){return `<span class="fdeco" aria-hidden="true">${ch.map(([x,y,t],k)=>`<span class="ch" style="left:${x}%;top:${y}%;--s:${t};--d:${-(k*0.7).toFixed(1)}s">${CH}</span>`).join("")}${pt.map(([x,y])=>`<span class="pt" style="left:${x}%;top:${y}%"></span>`).join("")}</span>`}
+const PAG_CH=[[6,9,110],[93,7,70],[16,30,60],[88,26,120],[4,52,80],[96,46,56],[12,74,64],[90,68,100],[50,4,44],[30,92,70],[72,88,84],[58,60,40],[38,40,36],[80,52,30]];
+const PAG_PT=[[22,6],[70,14],[40,18],[97,30],[8,38],[60,32],[26,50],[86,40],[3,64],[46,72],[94,80],[18,86],[62,94],[84,96],[34,64],[76,72],[52,46],[10,20],[30,10],[98,58],[66,80],[42,86]];
+const ORN=`<span class="forn" aria-hidden="true"><i></i><span class="ch">${CH}</span><i></i></span>`;
+/* Un día deja de mencionarse en toda la web cuando ya pasó (el 25 desaparece todo lo del 24) */
+const vigentes=()=>FIESTAS.dias.filter(x=>ahora()<new Date(x.f+"T23:59:59"));
+const tituloF=()=>vigentes().map(x=>x.titulo).join(" y ")||"Fin de Año";
+const mesaF=()=>vigentes().map(x=>x.nombre).join(" y ");
+const numsF=(y)=>vigentes().map(x=>"el "+aFecha(x.f).getDate()).join(y||" o ");
+const fiestasActivas=()=>enTemporada()&&diasAbiertos().length>0;
 const txtDia=k=>{const x=aFecha(k);return `${DIASL[x.getDay()]} ${x.getDate()}`};
-const txtCierre=x=>{const c=new Date(x.cierre);return `${DIASL[c.getDay()]} ${c.getDate()} a las ${c.getHours()} h`};
-function rangoHoras(x){return `${x.horas[0]} a ${x.horas[x.horas.length-1]+1} h`}
-function pintarCartel(){const w=document.getElementById("fiestas-wrap"),el=document.getElementById("fiestas-cartel"),on=fiestasActivas();
-  document.getElementById("menu-fiestas").hidden=!on;
-  if(!on){w.hidden=true;return}
-  el.setAttribute("role","link");el.tabIndex=0;el.setAttribute("aria-label","Ver menú de fiestas");
-  el.innerHTML=`<span class="caja"><span class="eyebrow">${diasAbiertos().map(x=>x.nombre).join(" · ")}</span><strong>Hacé tu pedido para las fiestas</strong><em>Ver menú de fiestas</em></span>`;
-  w.hidden=false}
-function pintarPortadaFiestas(derivado){
-  const ds=diasAbiertos(),k=derivado&&diaF(derivado),h=ds.length?rangoHoras(ds[0]):"";
-  document.getElementById("fiestas-portada").innerHTML=`<span class="eyebrow">Gusto Casero</span><h1>Menú de fiestas</h1><p>${ds.map(x=>x.nombre).join(" y ")}: retirás en el local el ${ds.map(x=>txtDia(x.f)).join(" o el ")} de diciembre, de ${h}.</p><p>Tomamos pedidos ${ds.length>1?ds.map(x=>`hasta el ${txtCierre(x).replace(/ a las.*/,"")} para ${x.nombre}`).join(" y "):`hasta el ${txtCierre(ds[0]).replace(/ a las.*/,"")}`}, o hasta agotar disponibilidad. Para confirmar el pedido tiene que quedar pago antes del retiro.</p>${k?`<p class="derivado">Los pedidos para el ${txtDia(k.f)} de diciembre se hacen desde este menú.${guardC.size?" Lo que elegiste de la carta quedó guardado.":""}</p>`:""}<br><a class="volver-carta" href="#inicio">← Volver a la carta</a>`}
-/* Entrar y salir del menú de fiestas: el pedido de la carta y el de fiestas se guardan por separado */
-function entrarFiestas(f){
-  if(modo!=="fiestas"){guardC=new Map(pedido);pedido.clear();guardF.forEach((v,k)=>pedido.set(k,v));modo="fiestas"}
-  fechaSel=(f&&diaF(f)&&abierta(diaF(f)))?f:null;horaSel=null;
-  armarCarta(FIESTAS.carta);pintarPortadaFiestas(f);document.documentElement.classList.add("modo-fiestas");
-  if(iniciado){render();if(window.reobservar)reobservar()}}
-function salirFiestas(){
-  if(modo!=="fiestas")return;
-  guardF=new Map(pedido);pedido.clear();guardC.forEach((v,k)=>pedido.set(k,v));modo="carta";fechaSel=null;horaSel=null;
-  armarCarta(C);document.documentElement.classList.remove("modo-fiestas");
-  if(iniciado){render();if(window.reobservar)reobservar()}}
-function armarCarta(LISTA){
-let html="",idx="";
-LISTA.forEach(c=>{
-  const cb=c.base||c.id;
+const txtCierre=x=>{const c=new Date(x.cierre);return `${DIASL[c.getDay()]} ${c.getDate()}`};
+const rangoHoras=x=>`${x.horas[0]} a ${x.horas[x.horas.length-1]+1} h`;
+/* Dos pedidos separados: el de la carta de siempre y el de fiestas. Se intercambian al entrar o salir de la pantalla de fiestas. */
+let modo="carta",guardado=new Map(),scriptListo=false;
+if(fiestasActivas())C.unshift({id:"fiestas",nombre:"Fin de año",titulo:tituloF(),ilus:"arbol",eyebrow:"",intro:"",pie:'<div id="fiestas-cab" class="fx-pie"></div>',items:MENU_FIESTAS});
+C.forEach(c=>{
+  if(GRUPOS[c.id]){const g=c.items[0];c.items=g.v.map((v,j)=>{const vf=VAR[c.id+"|"+v[0]];return{n:v[0],u:g.u,v:[[v[0],v[1]]],k:`${c.id}-0-${j}`,et:`${g.n}: ${v[0]}`,foto:vf?`dulce-${vf}`:null}})}
   idx+=`<li><a href="#${c.id}">${c.nombre}</a></li>`;
   const svg=ilus.querySelector(`[data-ilus="${c.ilus}"]`).innerHTML;
-  html+=`<section class="cat" id="${c.id}"><div class="cat-aside"><div class="ilus" aria-hidden="true">${svg}</div><div class="txt"><h2>${c.nombre}</h2>${c.intro?`<p>${c.intro}</p>`:""}${c.aviso?`<p class="aviso">${c.aviso}</p>`:""}</div></div><div class="carta"><ul class="pgrid">`;
+  html+=`<section class="cat" id="${c.id}"><div class="cat-aside"><div class="ilus" aria-hidden="true">${svg}</div><div class="txt">${c.eyebrow?`<span class="eyebrow">${c.eyebrow}</span>`:""}<h2>${c.titulo||c.nombre}</h2>${c.intro?`<p>${c.intro}</p>`:""}${c.aviso?`<p class="aviso">${c.aviso}</p>`:""}</div>${c.id==="fiestas"?ORN:""}${c.cab||""}</div><div class="carta"><ul class="pgrid">`;
   let fichas="";
   c.items.forEach((p,i)=>{
+    if(p.caja){const fid=`f-${c.id}-${i}`,base=`${c.id}-caja`;
+      html+=`<li><button type="button" class="pcard" data-ficha="${fid}" data-ks="" data-caja="${base}"><span class="pcard-foto"><img src="fotos/dulces-caja-t.jpg" alt="" loading="lazy" width="360" height="360"></span><span class="pcard-txt"><strong>${p.n}</strong><span class="pcard-precio">Caja de ${p.tam.join(" o ")}</span></span><span class="pcard-cant" hidden></span></button></li>`;
+      fichas+=`<div class="ficha" id="${fid}" role="dialog" aria-modal="true" aria-label="${esc(p.n)}" hidden><div class="ficha-panel"><button type="button" class="ficha-cerrar" aria-label="Volver a ${esc(c.nombre)}">×</button>
+        <article class="prod caja" data-base="${base}" data-pu="${p.pu}" data-tam0="${p.tam[0]}"><div class="fotos"><button type="button" class="foto" data-big="fotos/dulces-caja.jpg" aria-label="Ver foto de ${esc(p.n)}"><img src="fotos/dulces-caja-t.jpg" alt="${esc(p.n)}" loading="lazy" width="600" height="600"></button></div>
+        <div class="prod-body"><div class="prod-head"><h3>${p.n}</h3></div><p class="desc">Armá tu caja combinando las variedades que quieras.</p>
+        <div class="caja-tam" role="group" aria-label="Tamaño de la caja">${p.tam.map(t=>`<button type="button" data-t="${t}" aria-pressed="false"><strong>Caja de ${t}</strong><span>${fmt(t*p.pu)}</span></button>`).join("")}</div>
+        <ul class="vars">${p.variedades.map(v=>{const vf=VAR["dulces|"+v];return `<li>${vf?`<button type="button" class="dmini" data-big="fotos/dulce-${vf}.webp" aria-label="Ver foto de ${esc(v)}"><img src="fotos/dulce-${vf}-t.webp" alt="${esc(v)}" loading="lazy" width="128" height="128"></button>`:""}<span class="vn">${v}</span><span class="lead" aria-hidden="true"></span><span class="cctrl" data-v="${esc(v)}"><button type="button" class="menos" aria-label="Quitar ${esc(v)}">−</button><span class="q" aria-live="polite">0</span><button type="button" class="mas" aria-label="Sumar ${esc(v)}">+</button></span></li>`}).join("")}</ul>
+        <div class="caja-en" hidden></div></div></article>
+        <div class="ficha-pie caja-pie"><span class="caja-cuenta" aria-live="polite"></span><button type="button" class="caja-agregar" disabled>Agregar caja</button></div></div></div>`;
+      return}
     if(p.sub){html+=`<div class="sub"><h3>${p.sub}</h3>${p.txt?`<p>${p.txt}</p>`:""}</div>`;return}
     const solo=p.v.length===1&&p.v[0][0]===p.n;
     const mp=(p.u&&/^x(\d+)$/.test(p.u))?+p.u.slice(1):(p.min||1);
     const chip=mp>1?`Mínimo ${mp} unidades`:(p.u||"");
-    const porFila=p.v.some(v=>(cb+"|"+p.n+"|"+v[0]) in FILA);
-    const fs=FOTOS[cb+"|"+p.n];
+    const porFila=p.v.some(v=>((p.b||c.id)+"|"+p.n+"|"+v[0]) in FILA);
+    const fs=FOTOS[(p.b||c.id)+"|"+p.n];
     const lista=fs?[].concat(fs):[];
     const fotoF=p.foto?`<div class="fotos"><button type="button" class="foto" data-big="fotos/${p.foto}.webp" aria-label="Ver foto de ${esc(p.n)}"><img src="fotos/${p.foto}.webp" alt="${esc(p.n)}" loading="lazy" width="600" height="600"></button></div>`:lista.length?`<div class="fotos">${lista.map(f=>`<button type="button" class="foto" data-big="fotos/${f}.jpg" aria-label="Ver foto de ${esc(p.n)}"><img src="fotos/${f}.jpg" alt="${esc(p.n)}" loading="lazy" width="600" height="600"></button>`).join("")}</div>`:null;
-    const foto=fotoF||(lista.length?`<div class="fotos">${lista.map(f=>`<button type="button" class="foto" data-big="fotos/${f}.jpg" aria-label="Ver foto de ${esc(p.n)}"><img src="fotos/${f}${p.grande?"":GALERIA.includes(cb)?"-c":"-t"}.jpg"${p.grande||GALERIA.includes(cb)?"":` srcset="fotos/${f}-t.jpg 360w, fotos/${f}.jpg 1100w" sizes="(max-width:520px) 92vw, 210px"`} alt="${esc(p.n)}" loading="lazy" width="360" height="360"></button>`).join("")}</div>`:(fs===""?`<div aria-hidden="true"></div>`:`<div class="foto vacia" aria-hidden="true">${svg}</div>`));
+    const foto=fotoF||(lista.length?`<div class="fotos">${lista.map(f=>`<button type="button" class="foto" data-big="fotos/${f}.jpg" aria-label="Ver foto de ${esc(p.n)}"><img src="fotos/${f}${p.grande?"":GALERIA.includes(c.id)?"-c":"-t"}.jpg"${p.grande||GALERIA.includes(c.id)?"":` srcset="fotos/${f}-t.jpg 360w, fotos/${f}.jpg 1100w" sizes="(max-width:520px) 92vw, 210px"`} alt="${esc(p.n)}" loading="lazy" width="360" height="360"></button>`).join("")}</div>`:(fs===""?`<div aria-hidden="true"></div>`:`<div class="foto vacia" aria-hidden="true">${svg}</div>`));
     const sinFoto=fs===""&&!p.foto;
-    const fila1=porFila&&FILA[cb+"|"+p.n+"|"+p.v[0][0]];
-    const tarjeta=p.foto?`fotos/${p.foto}-t.webp`:lista.length?`fotos/${lista[0]}${p.grande?"":GALERIA.includes(cb)?"-c":"-t"}.jpg`:fila1?`fotos/${fila1}-t.jpg`:"";
+    const fila1=porFila&&FILA[(p.b||c.id)+"|"+p.n+"|"+p.v[0][0]];
+    const tarjeta=p.foto?`fotos/${p.foto}-t.webp`:lista.length?`fotos/${lista[0]}${p.grande?"":GALERIA.includes(c.id)?"-c":"-t"}.jpg`:fila1?`fotos/${fila1}-t.jpg`:"";
     const unidades=p.v.map(v=>{const mm=v[0].match(/\s*\(x(\d+)\)$/),m=mm?+mm[1]:mp;return m>1?[Math.round(v[1]/m),1]:[v[1],0]});
     const desde=Math.min(...unidades.map(u=>u[0])),cu=unidades.find(u=>u[0]===desde)[1];
     const fid=`f-${c.id}-${i}`;
@@ -1659,21 +1836,19 @@ LISTA.forEach(c=>{
       const etiqueta=p.et||(solo?p.n:`${p.n}: ${nombre}`);
       const label=solo?(m>1?"":(p.u||"Precio")):nombre;
       const minTxt=(mm&&m>1)?`<span class="min">mín. ${m}</span>`:"";
-      const vf=p.foto?null:VAR[cb+"|"+v[0]];
+      const vf=p.foto?null:VAR[(p.b||c.id)+"|"+v[0]];
       const mini=vf?`<button type="button" class="dmini" data-big="fotos/dulce-${vf}.webp" aria-label="Ver foto de ${esc(v[0])}"><img src="fotos/dulce-${vf}-t.webp" alt="${esc(v[0])}" loading="lazy" width="128" height="128"></button>`:"";
-      const ff=FILA[cb+"|"+p.n+"|"+v[0]];
+      const ff=FILA[(p.b||c.id)+"|"+p.n+"|"+v[0]];
       const celda=porFila?(ff?`<button type="button" class="foto" data-big="fotos/${ff}.jpg" aria-label="Ver foto de ${esc(nombre)}"><img src="fotos/${ff}-t.jpg" alt="${esc(nombre)}" loading="lazy" width="360" height="360"></button>`:`<div class="foto vacia" aria-hidden="true">${svg}</div>`):"";
-      art+=`<li>${celda}${porFila?'<span class="frow">':""}${mini}<span class="vn">${label}${minTxt}</span>${label||minTxt?`<span class="lead" aria-hidden="true"></span>`:""}<span class="vp">${fmt(unit)}${m>1?`<small> c/u</small>`:""}</span>${c.id==="desayunos"?"":`<span class="ctrl" data-k="${k}" data-l="${esc(etiqueta)}" data-p="${unit}" data-m="${m}"><button type="button" class="menos" aria-label="Quitar de ${esc(etiqueta)}">−</button><span class="q" aria-live="polite">0</span><button type="button" class="mas" aria-label="${m>1?`Agregar ${esc(etiqueta)}, mínimo ${m}`:`Agregar ${esc(etiqueta)}`}">+</button></span>`}${porFila?"</span>":""}</li>`;
+      art+=`<li>${celda}${porFila?'<span class="frow">':""}${mini}<span class="vn">${label}${minTxt}</span>${label||minTxt?`<span class="lead" aria-hidden="true"></span>`:""}<span class="vp">${fmt(unit)}${m>1?`<small> c/u</small>`:""}</span>${c.id==="desayunos"?"":`<span class="ctrl" data-k="${k}" data-o="${esc(p.org?p.org(v[0]):(p.b||c.id)+"|"+p.n+"|"+v[0])}" data-l="${esc(etiqueta)}" data-p="${unit}" data-m="${m}"><button type="button" class="menos" aria-label="Quitar de ${esc(etiqueta)}">−</button><span class="q" aria-live="polite">0</span><button type="button" class="mas" aria-label="${m>1?`Agregar ${esc(etiqueta)}, mínimo ${m}`:`Agregar ${esc(etiqueta)}`}">+</button></span>`}${porFila?"</span>":""}</li>`;
     });
     art+=`</ul>${c.id==="desayunos"?`<button type="button" class="wa des-pedir" data-op="${esc(p.n.replace(/^Desayuno\s+/,""))}">Pedir ${esc(p.n)}</button>`:""}</div></article>`;
     fichas+=`<div class="ficha" id="${fid}" role="dialog" aria-modal="true" aria-label="${esc(p.n)}" hidden><div class="ficha-panel"><button type="button" class="ficha-cerrar" aria-label="Volver a ${esc(c.nombre)}">×</button>${art}${c.id==="desayunos"?"":`<div class="ficha-pie"><button type="button" class="ficha-listo">Listo, seguir eligiendo</button></div>`}</div></div>`;
   });
-  html+=`</ul></div>${fichas}</section>`;
+  html+=`</ul>${c.pie||""}</div>${fichas}</section>`;
 });
 document.getElementById("indice").innerHTML=idx;
 document.getElementById("catalogo").innerHTML=html;
-}
-armarCarta(C);
 /* Pantallas: inicio (portada + categorías) y una pantalla por categoría. El pedido se mantiene entre pantallas. */
 (function(){
   const raiz=document.documentElement;
@@ -1681,18 +1856,9 @@ armarCarta(C);
   const ids=vistas.map(v=>v[0]);
   const titulo=document.title;
   let yInicio=0,actual=null;
-  const fids=FIESTAS.carta.map(c=>c.id);
   function ir(){
     const h=decodeURIComponent(location.hash.slice(1));
-    if((h==="fiestas"||(modo==="fiestas"&&fids.includes(h)))&&fiestasActivas()){
-      if(actual===null)yInicio=scrollY;
-      if(modo!=="fiestas")entrarFiestas();
-      actual="fiestas";raiz.dataset.vista="carta";raiz.dataset.cat="fiestas";
-      document.querySelectorAll("section.cat").forEach(sec=>sec.hidden=false);
-      document.title="Menú de fiestas · Gusto Casero";
-      if(h==="fiestas")scrollTo({top:0,behavior:"instant"});else document.getElementById(h).scrollIntoView({behavior:"smooth"});
-      return}
-    if(modo==="fiestas")salirFiestas();
+    cambiarModo(h==="fiestas"&&ids.includes(h)?"fiestas":"carta");
     if(ids.includes(h)){
       if(actual===null)yInicio=scrollY;
       actual=h;raiz.dataset.vista="carta";raiz.dataset.cat=h;
@@ -1700,7 +1866,7 @@ armarCarta(C);
       document.querySelectorAll("nav.indice ul a").forEach(a=>{const on=a.getAttribute("href")==="#"+h;a.classList.toggle("activa",on);if(on){a.setAttribute("aria-current","page");const ul=a.closest("ul");ul.scrollTo({left:a.offsetLeft-ul.offsetLeft-(ul.clientWidth-a.offsetWidth)/2})}else a.removeAttribute("aria-current")});
       const i=ids.indexOf(h),ant=vistas[i-1],sig=vistas[i+1];
       document.getElementById("vista-sig").innerHTML=(ant?`<a class="ant" href="#${ant[0]}"><small>Anterior</small><span>&#8592; ${ant[1]}</span></a>`:"<span></span>")+`<a class="ini" href="#inicio">Volver al inicio</a>`+(sig?`<a class="sig" href="#${sig[0]}"><small>Siguiente</small><span>${sig[1]} &#8594;</span></a>`:"<span></span>");
-      document.title=vistas[i][1]+" · Gusto Casero";
+      document.title=(h==="fiestas"?tituloF():vistas[i][1])+" · Gusto Casero";
       scrollTo({top:0,behavior:"instant"});
     }else{
       const venia=actual!==null;actual=null;raiz.dataset.vista="inicio";delete raiz.dataset.cat;
@@ -1732,9 +1898,6 @@ const ventanas={};
 document.getElementById("pr-abrir").addEventListener("click",()=>ventanas.eventos.salir(false));
 document.querySelector(".pie-logo").innerHTML=document.querySelector(".etiqueta .logo").innerHTML;
 document.getElementById("menu-carta").innerHTML=C.map(c=>`<a href="#${c.id}">${c.nombre}</a>`).join("");
-pintarCartel();setInterval(pintarCartel,60000);
-document.getElementById("fiestas-cartel").addEventListener("click",()=>{location.hash="fiestas"});
-document.getElementById("fiestas-cartel").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();location.hash="fiestas"}});
 document.querySelector(".menu-logo").innerHTML=document.querySelector(".etiqueta .logo").innerHTML;
 (function(){
   const m=document.getElementById("menu"),btns=document.querySelectorAll(".menu-btn");let antes=null;
@@ -1750,7 +1913,7 @@ document.querySelector(".menu-logo").innerHTML=document.querySelector(".etiqueta
 /* Categorías con foto: cada tarjeta lleva directo a su sección de la carta */
 (function(){
   const F={panaderia:"panaderia-croissants.jpg",picada:"picada-tabla-grande.jpg",te:"te-roll-canela.jpg",dulces:"dulces-caja.jpg",tartas:"tartas-lemon-pie-c.jpg",tortas:"tortas-torta-alfajor-de-chocolate-y-nuez-c.jpg",desayunos:"desayunos-desayuno-compartir-alto.jpg",eventos:"panaderia-sandwiches-romero.jpg"};
-  const cats=C.map(c=>[c.id,c.nombre]);
+  const cats=C.filter(c=>c.id!=="fiestas").map(c=>[c.id,c.nombre]);
   document.getElementById("dest-lista").innerHTML=cats.map(([id,nombre],i)=>`<li><a href="#${id}"><span class="dest-foto${F[id].endsWith(".webp")?" recorte":""}"><img src="fotos/${F[id]}" alt="" loading="lazy"></span><span class="dest-txt"><strong>${nombre}</strong><span class="dest-ver" aria-hidden="true">Ver &#8594;</span></span></a></li>`).join("");
 })();
 
@@ -1758,7 +1921,7 @@ const bar=document.getElementById("pedido");
 function render(){
   let cant=0,total=0;const lin=[];
   pedido.forEach(it=>{cant++;total+=it.q*it.p;lin.push(`${it.q} × ${it.l}`)});
-  bar.hidden=cant===0;bar.querySelector(".eyebrow").textContent=modo==="fiestas"?"Tu pedido de fiestas":"Tu pedido";
+  bar.hidden=cant===0;document.getElementById("p-eti").textContent=modo==="fiestas"?"Pedido de fiestas":"Tu pedido";
   document.getElementById("p-cant").textContent=cant;document.getElementById("p-word").textContent=cant===1?"producto":"productos";
   document.getElementById("p-total").textContent=fmt(total);
   document.getElementById("p-lista").textContent=lin.join(" · ");
@@ -1778,6 +1941,31 @@ document.getElementById("catalogo").addEventListener("click",e=>{
 });
 
 
+/* Caja de postres individuales: se elige el tamaño y se reparten las unidades entre las variedades */
+document.querySelectorAll(".prod.caja").forEach(art=>{
+  const pu=+art.dataset.pu,base=art.dataset.base,ficha=art.closest(".ficha"),pie=ficha.querySelector(".caja-pie"),btn=pie.querySelector(".caja-agregar"),cnt=new Map();let tam=+art.dataset.tam0;
+  const total=()=>{let t=0;cnt.forEach(v=>t+=v);return t};
+  function pintar(){const t=total(),falta=tam-t;
+    art.querySelectorAll(".caja-tam button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.t===tam)));
+    art.querySelectorAll(".cctrl").forEach(el=>{const q=cnt.get(el.dataset.v)||0;el.classList.toggle("on",q>0);el.querySelector(".q").textContent=q;el.querySelector(".mas").disabled=t>=tam});
+    pie.querySelector(".caja-cuenta").textContent=t===0?`Elegí ${tam} postres`:falta>0?`Llevás ${t} de ${tam}`:`Caja completa`;
+    btn.disabled=falta!==0;btn.textContent=`Agregar caja de ${tam} · ${fmt(tam*pu)}`;
+    const en=[...pedido].filter(([k])=>k.startsWith(base+"-")),box=art.querySelector(".caja-en");box.hidden=!en.length;
+    box.innerHTML=en.length?`<p class="caja-en-tit">Ya en tu pedido</p><ul>${en.map(([k,it])=>`<li><span>${esc(it.l)}</span><button type="button" data-quitar="${k}">Quitar</button></li>`).join("")}</ul>`:""}
+  art._pintar=pintar;
+  art.addEventListener("click",e=>{
+    const tb=e.target.closest(".caja-tam button");
+    if(tb){tam=+tb.dataset.t;let t=total();for(const k of [...cnt.keys()].reverse()){while(t>tam&&cnt.get(k)>0){cnt.set(k,cnt.get(k)-1);t--}if(!cnt.get(k))cnt.delete(k)}pintar();return}
+    const b=e.target.closest(".cctrl button");
+    if(b){const v=b.closest(".cctrl").dataset.v,q=cnt.get(v)||0;if(b.classList.contains("mas")){if(total()<tam)cnt.set(v,q+1)}else if(q>1)cnt.set(v,q-1);else cnt.delete(v);pintar();return}
+    const qb=e.target.closest("[data-quitar]");if(qb){pedido.delete(qb.dataset.quitar);render()}});
+  btn.addEventListener("click",()=>{if(total()!==tam)return;
+    const det=[...cnt].map(([v,q])=>`${q} ${v}`).join(", ");
+    pedido.set(`${base}-${Date.now().toString(36)}`,{l:`Caja de ${tam} postres individuales (${det})`,p:tam*pu,q:1});
+    cnt.clear();render();ficha.querySelector(".ficha-cerrar").click()});
+  pintar();
+});
+
 /* Fichas de producto: cada tarjeta de la carta abre su ficha para elegir variedades y cantidades */
 (function(){
   const cat=document.getElementById("catalogo"),raiz=document.documentElement;let abierta=null,antes=null;
@@ -1791,7 +1979,10 @@ document.getElementById("catalogo").addEventListener("click",e=>{
   addEventListener("popstate",()=>{if(abierta)cerrar(true)});
   addEventListener("hashchange",()=>{if(abierta)cerrar(true)});
 })();
-function contarTarjetas(){document.querySelectorAll(".pcard").forEach(b=>{let n=0;b.dataset.ks.split(" ").forEach(k=>{const it=pedido.get(k);if(it)n+=it.q});const c=b.querySelector(".pcard-cant");c.hidden=!n;c.textContent=n?`${n} en tu pedido`:""})}
+function contarTarjetas(){document.querySelectorAll(".pcard").forEach(b=>{let n=0;b.dataset.ks.split(" ").forEach(k=>{const it=pedido.get(k);if(it)n+=it.q});
+  if(b.dataset.caja)pedido.forEach((it,k)=>{if(k.startsWith(b.dataset.caja+"-"))n+=it.q});
+  const c=b.querySelector(".pcard-cant");c.hidden=!n;c.textContent=n?(b.dataset.caja?`${n} ${n===1?"caja":"cajas"} en tu pedido`:`${n} en tu pedido`):""});
+  document.querySelectorAll(".prod.caja").forEach(a=>a._pintar&&a._pintar())}
 
 /* Pantalla de gracias: después de tocar "Enviar pedido por WhatsApp" */
 function mostrarGracias(panel,href,limpiar,titulo){
@@ -1804,34 +1995,93 @@ function mostrarGracias(panel,href,limpiar,titulo){
   g.querySelector("h3").textContent=titulo||"¡Gracias! Te confirmamos tu pedido por WhatsApp :)";
   setTimeout(()=>{panel.closest(".checkout").classList.add("listo");limpiar();g.querySelector(".volver").focus()},400);
 }
+/* ── Fiestas: cartel del inicio, cabecera del menú y cambio de pedido ── */
+let fechaPre=null;
+function cambiarModo(m){
+  if(m===modo)return;
+  const otro=new Map(pedido);pedido.clear();guardado.forEach((v,k)=>pedido.set(k,v));guardado=otro;modo=m;
+  if(!scriptListo)return;
+  fechaSel=null;horaSel=null;pagoSel=null;consultaSel=null;idTienda=null;fiestasReset();
+  if(m==="fiestas"&&fechaPre){const x=diaF(fechaPre);if(x&&abierta(x))fechaSel=fechaPre}fechaPre=null;
+  render();pintarPasos();pintarCartel()}
+function diasParaEncargar(x){return Math.ceil((new Date(x.cierre)-ahora())/864e5)}
+const IC={pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+  pago:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10.5h18M7 15h4"/></svg>'};
+function pintarCab(){const el=document.getElementById("fiestas-cab");if(!el)return;const ds=vigentes();if(!ds.length){el.innerHTML="";return}
+  el.innerHTML=`<div class="fx">${deco(FX_CH,FX_PT)}<p class="fx-tit">Retirás tu pedido <b>${numsF()} de diciembre</b>, de ${rangoHoras(ds[0])}</p>
+    <div class="fx-dias"${ds.length===1?' style="grid-template-columns:1fr"':""}>${ds.map(x=>{const ab=abierta(x),n=diasParaEncargar(x);
+      return `<div class="fx-dia${ab?"":" cerrado"}"><span class="fx-num">${aFecha(x.f).getDate()}</span><span class="fx-nom">${x.nombre}</span><span class="fx-lim">${ab?`Pedí hasta el ${txtCierre(x)}`:"Pedidos cerrados"}</span>${ab?`<span class="fx-quedan${n<=5?" pronto":""}">${n<=1?"Último día":`Quedan ${n} días`}</span>`:""}</div>`}).join("")}</div>
+    <ul class="fx-notas"><li>${IC.pin}En el local, Solano García 2405 · sin envíos</li><li>${IC.pago}Se confirma con el pago hecho</li></ul></div>`}
+function fechasHTML(){return `<div class="f-fechas">${diasAbiertos().map(x=>`<div class="f-fecha"><b>${aFecha(x.f).getDate()}</b><span><small>pedidos<br>hasta el ${aFecha(x.cierre.slice(0,10)).getDate()}</small></span></div>`).join("")}</div>`}
+function opcionCartel(){return document.documentElement.dataset.cartel||FIESTAS.cartel||"A"}
+function pintarCartel(){const act=fiestasActivas(),op=opcionCartel(),n=(modo==="fiestas"?pedido:guardado).size;
+  const tuyo=n?`<span class="f-tuyo">Tenés ${n} ${n===1?"producto":"productos"} en tu pedido de fiestas</span>`:"",btn=`<span class="f-btn">${n?"Seguir con mi pedido":"Ver menú"} &#8594;</span>`;
+  const A=document.getElementById("fiestas-dest"),B=document.getElementById("fiestas-home"),Cb=document.getElementById("fiestas-barra");
+  A.hidden=!(act&&op==="A");B.hidden=!(act&&op==="B");Cb.hidden=!(act&&op==="C");if(!act)return;
+  if(op==="A")A.innerHTML=`<a href="#fiestas"><span class="fa-fotos" aria-hidden="true"><img src="fotos/tortas-pavlova-t.jpg" alt=""><img src="fotos/picada-tabla-grande-t.jpg" alt=""><img src="fotos/dulces-caja-t.jpg" alt=""></span><span class="fa-txt"><span class="eyebrow">${mesaF()}</span><strong>${tituloF()}</strong>${fechasHTML()}${tuyo}${btn}</span></a>`;
+  if(op==="B")document.getElementById("fb-in").innerHTML=`<a href="#fiestas">${deco(FB_CH,FB_PT)}<span class="fb-arbol" aria-hidden="true">${ilus.querySelector('[data-ilus="arbol"]').innerHTML}</span><span class="fb-txt"><strong>Armá tu mesa de ${mesaF()}</strong>${fechasHTML()}${tuyo}</span>${btn}${ORN}</a>`;
+  if(op==="C")Cb.innerHTML=`<span class="wrap"><span><b>${tituloF()}</b> · pedidos para el ${diasAbiertos().map(x=>aFecha(x.f).getDate()).join(" y el ")} de diciembre${n?` · tenés ${n} ${n===1?"producto":"productos"} elegidos`:""}</span><em>${n?"Seguir con mi pedido":"Ver menú"} &#8594;</em></span>`}
+const PASOS={carta:document.getElementById("pasos-lista").innerHTML,fiestas:'<li><b>1</b><span><strong>Elegí</strong> tocá un producto y sumalo</span></li><li><b>2</b><span><strong>Completá</strong> '+(vigentes().length>1?"el día":"tus datos")+' y el horario</span></li><li><b>3</b><span><strong>Pagá</strong> y confirmá por WhatsApp</span></li>'};
+function pintarPasos(){document.getElementById("pasos-lista").innerHTML=PASOS[modo]}
+/* Pasar a fiestas desde el pedido común: lo que también está en el menú de fiestas se pasa con la misma cantidad;
+   lo que no, queda guardado en el pedido de la carta y se avisa. */
+function ctrlDe(o,enFiestas){return [...document.querySelectorAll("#catalogo .ctrl")].find(el=>el.dataset.o===o&&!!el.closest("#fiestas")===enFiestas)}
+function derivarFiestas(f){
+  const x=diaF(f),pasan=[],quedan=[],ind=[];
+  if(modo==="carta"){
+    pedido.forEach((it,k)=>{const de=document.querySelector(`#catalogo .ctrl[data-k="${k}"]`),a=de&&ctrlDe(de.dataset.o,true);
+      if(!a){if(de&&de.dataset.o.startsWith("dulces|")&&document.querySelector('.prod.caja')){ind.push(`${it.q} ${it.l.replace(/^Variedades: /,"")}`);return}quedan.push(`${it.q} × ${it.l}`);return}
+      const fk=a.dataset.k,ya=guardado.get(fk),m=+a.dataset.m||1;
+      guardado.set(fk,{l:a.dataset.l,p:+a.dataset.p,q:Math.max(m,it.q,ya?ya.q:0)});pasan.push(`${it.q} × ${a.dataset.l}`);pedido.delete(k)});
+    if(pasan.length)render()}
+  let h="";
+  if(pasan.length||quedan.length||ind.length){
+    h=`<p><strong>Los pedidos para ${x?x.nombre+" ("+txtDia(f)+")":numsF(" y ")} se hacen desde este menú.</strong></p>`;
+    if(pasan.length)h+=`<p class="ok"><strong>Ya pasamos a tu pedido de fiestas:</strong></p><ul>${pasan.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`;
+    if(ind.length)h+=`<p>Los postres individuales para estas fechas van en <strong>caja de 6 o de 12</strong>, combinando las variedades que quieras. Armá la tuya desde «Postres individuales».</p><small>Los que habías elegido (${esc(ind.join(", "))}) quedan guardados en tu pedido de la carta.</small>`;
+    if(quedan.length)h+=`<p>${quedan.length===1?"Este producto que elegiste no está disponible":"Estos productos que elegiste no están disponibles"} para ${x?x.nombre:"esta fecha"}:</p><ul>${quedan.map(t=>`<li>${esc(t)}</li>`).join("")}</ul><small>${quedan.length===1?"Queda guardado en tu pedido de la carta, por si lo querés":"Quedan guardados en tu pedido de la carta, por si los querés"} para otro día.</small>`}
+  document.getElementById("fd-txt").innerHTML=h;document.getElementById("fd-wrap").hidden=!h;
+  fechaPre=f;
+  if(location.hash==="#fiestas")cambiarModo("fiestas");else location.hash="#fiestas"}
+document.getElementById("fd-cerrar").addEventListener("click",()=>{document.getElementById("fd-wrap").hidden=true});
+addEventListener("hashchange",()=>{if(location.hash!=="#fiestas")document.getElementById("fd-wrap").hidden=true});
+document.getElementById("fondo-fiestas").innerHTML=deco(PAG_CH,PAG_PT);
+function pintarAvisoCarta(){const act=fiestasActivas();document.getElementById("fc-wrap").hidden=!act;if(!act)return;
+  const fa=document.querySelector(".fc-aviso");if(!fa.querySelector(".fdeco")){fa.insertAdjacentHTML("afterbegin",`<span class="fdeco" aria-hidden="true"><span class="ch s1">${CH}</span><span class="ch s2">${CH}</span><span class="ch s3">${CH}</span><span class="ch s4">${CH}</span>${AV_PT.map(([x,y])=>`<span class="pt" style="left:${x}%;top:${y}%"></span>`).join("")}</span>`);document.getElementById("fc-foto").innerHTML=ilus.querySelector('[data-ilus="arbol"]').innerHTML}
+  const t=numsF().replace(/^el /,"");document.getElementById("fc-tit").textContent=`¿Tu pedido es para el ${t}?`;
+  document.getElementById("fc-sub").textContent="Entrá acá para hacer tu pedido para las fiestas :)"}
+pintarCab();pintarCartel();pintarAvisoCarta();setInterval(()=>{pintarCab();pintarCartel();pintarAvisoCarta()},60000);
+
 /* ── Datos del pedido ── */
 const co=document.getElementById("checkout"),wa=document.getElementById("p-wa");
 const DIAS=["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"],DC=["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"],MES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
 const FR=[9,10,11,12,13,14,15,16,17,18];
+let fechaSel=null,horaSel=null,pagoSel=null,consultaSel=null;
 /* Fecha y hora actual de Montevideo, sin importar el huso horario del dispositivo del cliente */
 function ahora(){const p={};new Intl.DateTimeFormat("en-US",{timeZone:"America/Montevideo",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric",second:"numeric",hourCycle:"h23"}).formatToParts(new Date()).forEach(x=>p[x.type]=+x.value);return new Date(p.year,p.month-1,p.day,p.hour%24,p.minute,p.second)}
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 /* Sin pedidos para el mismo día: se encarga hasta las 19 h del día anterior */
 function minRetiro(){const t=ahora(),h=t.getHours();t.setHours(0,0,0,0);t.setDate(t.getDate()+(h>=19?2:1));return t}
-function fechaOk(k){const x=diaF(k);if(modo==="fiestas")return !!x&&abierta(x);if(x)return false;const [y,m,d]=k.split("-").map(Number);return new Date(y,m-1,d)>=minRetiro()}
+function fechaOk(k){const x=diaF(k);if(modo==="fiestas")return !!x&&abierta(x);if(x||CERRADOS.includes(k))return false;const [y,m,d]=k.split("-").map(Number);return new Date(y,m-1,d)>=minRetiro()}
 function franjasLibres(d){if(modo==="fiestas"){const x=diaF(iso(d));return x?x.horas:[]}return FR}
 function pintarParaHoy(){const tarde=ahora().getHours()>=19;const q=tarde?"¿Lo necesitás para hoy o para mañana?":"¿Lo necesitás para hoy?";const t=encodeURIComponent(tarde?"¡Hola Gusto Casero! Quería consultar disponibilidad para un pedido para hoy o mañana.":"¡Hola Gusto Casero! Quería consultar disponibilidad para un pedido para hoy.");document.querySelectorAll("[data-parahoy]").forEach(p=>{p.innerHTML=`${q} <a href="https://wa.me/${WA}?text=${t}" target="_blank" rel="noopener">Comunicate por WhatsApp</a> para chequear disponibilidad.`})}
 pintarParaHoy();setInterval(pintarParaHoy,60000);
 /* Hoy (y mañana después de las 19 h) no se encargan por la web: el botón lleva a consultar por WhatsApp */
-function diasConsulta(){const d=ahora(),r=[];d.setHours(12,0,0,0);
-  for(let i=0;i<2;i++){const x=new Date(d);x.setDate(d.getDate()+i);const w=x.getDay();if(w<2||w>6||fechaOk(iso(x)))continue;r.push({k:iso(x),t:i===0?"hoy":"mañana",x})}
+function diasConsulta(){const d=ahora(),r=[];d.setHours(12,0,0,0);if(modo==="fiestas")return r;
+  for(let i=0;i<2;i++){const x=new Date(d);x.setDate(d.getDate()+i);const w=x.getDay(),k=iso(x);if(w<2||w>6||fechaOk(k)||CERRADOS.includes(k)||diaF(k))continue;r.push({k:iso(x),t:i===0?"hoy":"mañana",x})}
   return r}
 function pintarFechas(){
   const box=document.getElementById("co-fechas");let html="",n=0;const d=ahora();d.setHours(12,0,0,0);
   if(fechaSel&&!fechaOk(fechaSel))fechaSel=null;
-  const ayuda=document.getElementById("co-fechas-ayuda");
-  if(modo==="fiestas"){ayuda.textContent="24 o 31 de diciembre";consultaSel=null;
-    box.innerHTML=diasAbiertos().map(x=>{const d2=aFecha(x.f);return `<button type="button" data-f="${x.f}" aria-pressed="${fechaSel===x.f}"><small>${x.nombre}</small>${DC[d2.getDay()]} ${d2.getDate()} ${MES[d2.getMonth()]}</button>`}).join("");return}
+  const ayuda=document.getElementById("co-fechas-ayuda");box.classList.toggle("dias-fiesta",modo==="fiestas");
+  if(modo==="fiestas"){ayuda.textContent="";document.getElementById("co-fechas-nota").hidden=true;
+    box.innerHTML=diasAbiertos().map(x=>{const d2=aFecha(x.f);return `<button type="button" data-f="${x.f}" aria-pressed="${fechaSel===x.f}"><small>${x.nombre}</small>${DIAS[d2.getDay()]} ${d2.getDate()} ${MES[d2.getMonth()]}</button>`}).join("");return}
   ayuda.textContent="martes a sábado · pedidos hasta las 19 h del día anterior";
+  {const nt=document.getElementById("co-fechas-nota");nt.hidden=!fiestasActivas();nt.textContent=`${(t=>t[0].toUpperCase()+t.slice(1))(numsF(" y "))} de diciembre se ${vigentes().length>1?"piden":"pide"} desde el menú de ${tituloF()}.`}
   const cons=diasConsulta();if(consultaSel&&!cons.some(c=>c.k===consultaSel))consultaSel=null;
   cons.forEach(c=>{html+=`<button type="button" class="consulta" data-c="${c.k}" aria-pressed="${consultaSel===c.k}"><small>${c.t==="hoy"?"Hoy":"Mañana"}</small>${c.x.getDate()} ${MES[c.x.getMonth()]}</button>`});
   for(let i=1;i<24&&n<10;i++){const x=new Date(d);x.setDate(d.getDate()+i);const w=x.getDay();if(w<2||w>6)continue;
-    const xf=diaF(iso(x));if(xf){if(fiestasActivas()&&abierta(xf)&&x>=minRetiro()){html+=`<button type="button" class="fiesta" data-fiesta="${xf.f}" aria-pressed="false" aria-label="${DIAS[w]} ${x.getDate()} de diciembre: ${xf.nombre}, se pide desde el menú de fiestas"><small>${xf.nombre}</small>${x.getDate()} ${MES[x.getMonth()]}</button>`;n++}continue}
+    const xf=diaF(iso(x));if(xf){if(fiestasActivas()&&abierta(xf)){html+=`<button type="button" class="fiesta" data-fiesta="${xf.f}" aria-pressed="false" aria-label="${DIAS[w]} ${x.getDate()} de diciembre: ${xf.nombre}, se pide desde el menú de fiestas"><small>${xf.nombre}</small>${x.getDate()} ${MES[x.getMonth()]}</button>`;n++}continue}
     if(!fechaOk(iso(x)))continue;
     const k=iso(x);html+=`<button type="button" data-f="${k}" aria-pressed="${fechaSel===k}"><small>${i===0?"Hoy":i===1?"Mañana":DC[w]}</small>${x.getDate()} ${MES[x.getMonth()]}</button>`;n++}
   box.innerHTML=html}
@@ -1839,7 +2089,7 @@ function pintarHoras(){
   const box=document.getElementById("co-horas");let libres=FR;
   if(fechaSel){const [y,m,dd]=fechaSel.split("-").map(Number);libres=franjasLibres(new Date(y,m-1,dd,12))}
   if(horaSel!==null&&!libres.includes(horaSel))horaSel=null;
-  box.innerHTML=(modo==="fiestas"&&fechaSel?libres:FR).map(h=>`<button type="button" data-h="${h}" aria-pressed="${horaSel===h}" ${libres.includes(h)?"":"disabled"}>${h} a ${h+1} h</button>`).join("")}
+  box.innerHTML=(modo==="fiestas"?(fechaSel?libres:(diasAbiertos()[0]||{horas:[]}).horas):FR).map(h=>`<button type="button" data-h="${h}" aria-pressed="${horaSel===h}" ${libres.includes(h)?"":"disabled"}>${h} a ${h+1} h</button>`).join("")}
 function fechaTexto(){if(!fechaSel)return"";const [y,m,d]=fechaSel.split("-").map(Number);const x=new Date(y,m-1,d);return `${DIAS[x.getDay()]} ${d} de ${["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"][m-1]}`}
 function datos(){return{nombre:document.getElementById("co-nombre").value.trim(),cel:document.getElementById("co-cel").value.trim()}}
 function errores(){const {nombre,cel}=datos();return{nombre:!nombre,cel:(cel.replace(/\D/g,"").length<8),fecha:!fechaSel||!fechaOk(fechaSel),hora:horaSel===null,pago:!pagoSel}}
@@ -1851,17 +2101,17 @@ function actualizarCheckout(){
   let corto=false;
   if(fechaSel&&horaSel!==null){const [y,m,dd]=fechaSel.split("-").map(Number);corto=(new Date(y,m-1,dd,horaSel)-ahora())<=24*3600e3}
   document.getElementById("co-aviso").hidden=!corto;
-  const fx=modo==="fiestas"&&fechaSel&&diaF(fechaSel);
-  const msg=`¡Hola Gusto Casero! ${fx?`Quiero hacer este pedido del menú de fiestas (${fx.nombre})`:"Quiero hacer este pedido"}:\n\n${lin.join("\n")}\n\nTotal estimado: ${fmt(total)}\n\nNombre: ${nombre}\nCelular: ${cel}\nRetiro: ${fechaTexto()}${horaSel!==null?`, de ${horaSel} a ${horaSel+1} h`:""}\nForma de pago: ${pagoSel||""}${corto?"\n\n(Pedido con 24 horas de anticipación o menos: quedo a la espera de su confirmación.)":""}`;
+  const fx=modo==="fiestas"&&fechaSel&&diaF(fechaSel);if(modo==="fiestas")corto=false;
+  const msg=`¡Hola Gusto Casero! ${fx?`Quiero hacer este pedido del menú de ${tituloF()} (${fx.nombre})`:"Quiero hacer este pedido"}:\n\n${lin.join("\n")}\n\nTotal estimado: ${fmt(total)}\n\nNombre: ${nombre}\nCelular: ${cel}\nRetiro: ${fechaTexto()}${horaSel!==null?`, de ${horaSel} a ${horaSel+1} h`:""}\nForma de pago: ${pagoSel||""}${corto?"\n\n(Pedido con 24 horas de anticipación o menos: quedo a la espera de su confirmación.)":""}`;
   wa.href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
   const e=errores();wa.setAttribute("aria-disabled",String(Object.values(e).some(Boolean)));
+  fiestasPie(msg,Object.values(e).some(Boolean));
   const c=consultaSel&&diasConsulta().find(x=>x.k===consultaSel),hoyBox=document.getElementById("co-hoy");
   hoyBox.hidden=!c;wa.textContent=c?`Consultar disponibilidad para ${c.t}`:"Enviar pedido por WhatsApp";
   if(c){document.getElementById("co-aviso").hidden=true;
     document.getElementById("co-hoy-tit").textContent=`¿Lo necesitás para ${c.t}?`;document.getElementById("co-hoy-dia").textContent=c.t;
     const mc=`¡Hola Gusto Casero! Quería consultar si tienen disponibilidad para este pedido para ${c.t} (${DIAS[c.x.getDay()].toLowerCase()} ${c.x.getDate()}):\n\n${lin.join("\n")}\n\nTotal estimado: ${fmt(total)}${nombre?`\n\nNombre: ${nombre}`:""}${cel?`\nCelular: ${cel}`:""}${horaSel!==null?`\nRetiro: de ${horaSel} a ${horaSel+1} h`:""}${pagoSel?`\nForma de pago: ${pagoSel}`:""}`;
     const hc=`https://wa.me/${WA}?text=${encodeURIComponent(mc)}`;document.getElementById("co-hoy-wa").href=hc;wa.href=hc;wa.setAttribute("aria-disabled","false")}
-  fiestasPie(msg,Object.values(e).some(Boolean));
   if(!pedido.size&&!co.hidden&&!co.classList.contains("listo"))cerrarCo();
 }
 function mostrarErrores(){const e=errores();
@@ -1878,12 +2128,13 @@ document.getElementById("co-cerrar").addEventListener("click",cerrarCo);
 co.addEventListener("click",e=>{if(e.target===co)cerrarCo()});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!co.hidden)cerrarCo()});
 document.getElementById("co-fechas").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
-  if(b.dataset.fiesta){cerrarCo();if(location.hash==="#fiestas")entrarFiestas(b.dataset.fiesta);else{location.hash="fiestas";entrarFiestas(b.dataset.fiesta)}return}
+  if(b.dataset.fiesta){cerrarCo();derivarFiestas(b.dataset.fiesta);return}
   if(b.dataset.c){consultaSel=b.dataset.c;fechaSel=null;pintarFechas();document.getElementById("e-fecha").hidden=true;actualizarCheckout();const h=document.getElementById("co-hoy");h.scrollIntoView({block:"nearest",behavior:"smooth"});return}
   consultaSel=null;fechaSel=b.dataset.f;pintarFechas();pintarHoras();document.getElementById("e-fecha").hidden=true;actualizarCheckout()});
 document.getElementById("co-horas").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;horaSel=+b.dataset.h;pintarHoras();document.getElementById("e-hora").hidden=true;actualizarCheckout()});
-const PAGOS={carta:["Transferencia","Efectivo al retirar","Tarjeta al retirar"],fiestas:["Transferencia","Pago en el local por adelantado"]};
-function pintarPago(){const ops=PAGOS[modo];if(pagoSel&&!ops.includes(pagoSel))pagoSel=null;const box=document.getElementById("co-pago");if((box.dataset.modo||"carta")!==modo){box.dataset.modo=modo;box.innerHTML=ops.map(o=>`<button type="button" data-p="${o}" aria-pressed="false">${o}</button>`).join("")}
+const PAGOS={carta:["Transferencia","Efectivo al retirar","Tarjeta al retirar"],fiestas:["Transferencia","Pago en el local (antes del retiro)"]};
+function pintarPago(){const ops=PAGOS[modo],box=document.getElementById("co-pago");if(pagoSel&&!ops.includes(pagoSel))pagoSel=null;
+  if(box.dataset.modo!==modo){box.dataset.modo=modo;box.innerHTML=ops.map(o=>`<button type="button" data-p="${o}" aria-pressed="false">${o}</button>`).join("")}
   document.getElementById("co-pago-nota").hidden=modo!=="fiestas";
   document.querySelectorAll("#co-pago button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.p===pagoSel)))}
 document.getElementById("co-pago").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;pagoSel=b.dataset.p;pintarPago();document.getElementById("e-pago").hidden=true;actualizarCheckout()});
@@ -1898,59 +2149,65 @@ wa.addEventListener("click",e=>{if(fechaSel&&!fechaOk(fechaSel)){pintarFechas();
   mostrarGracias(co.querySelector(".co-panel"),hrefT,()=>{pedido.clear();fechaSel=null;horaSel=null;pagoSel=null;consultaSel=null;pintarPago();idTienda=null;render()});
 });
 
-/* ── Fiestas: confirmar pedido → pagar (transferencia + comprobante, o en el local) → WhatsApp ── */
+/* ── Fiestas: confirmar pedido → pagar (transferencia + comprobante, o en el local) → WhatsApp.
+   Igual que Desayunos: el pedido entra al registro como "pago pendiente" y queda agendado con el pago hecho. ── */
 let fConf=null,fExtra="",fMsg="";
 const coWa2=document.getElementById("co-wa2"),coConf=document.getElementById("co-confirmar");
 function firmaPedido(){return [...pedido].map(([k,v])=>k+":"+v.q).join(",")+"|"+fechaSel+"|"+horaSel+"|"+pagoSel+"|"+datos().nombre+"|"+datos().cel}
-function fiestasPaso(on){const body=co.querySelector(".co-body:not(#co-pagar):not(.gracias)");body.hidden=on;document.getElementById("co-pagar").hidden=!on;coConf.hidden=on||modo!=="fiestas";coWa2.hidden=!on;wa.hidden=modo==="fiestas";
-  document.getElementById("co-foot-nota").hidden=on;document.getElementById("co-tit").textContent=on?"Pagá para confirmar":"Datos para tu pedido";co.querySelector(".co-head .eyebrow").textContent=modo==="fiestas"?"Menú de fiestas":"Último paso"}
-function fiestasAbrir(){if(fConf&&(fConf.firma!==firmaPedido()||modo!=="fiestas"))fiestasReset();fiestasPaso(!!fConf);
-  document.getElementById("co-foot-nota").textContent=modo==="fiestas"?"Al confirmar te mostramos cómo pagar. El pedido queda confirmado cuando está pago.":"Se abre WhatsApp con tu pedido armado. Te respondemos por ahí."}
+function fiestasPaso(on){const fi=modo==="fiestas";co.querySelector(".co-body:not(#co-pagar):not(.gracias)").hidden=on;document.getElementById("co-pagar").hidden=!on;
+  coConf.hidden=on||!fi;coWa2.hidden=!on;wa.hidden=fi;document.getElementById("co-foot-nota").hidden=on;
+  document.getElementById("co-tit").textContent=on?"Pagá para confirmar":fi?"Datos de tu pedido":"Datos para tu pedido";
+  co.querySelector(".co-head .eyebrow").textContent=fi?tituloF():"Último paso";
+  document.getElementById("co-foot-nota").textContent=fi?"Al confirmar te mostramos cómo pagar.":"Se abre WhatsApp con tu pedido armado. Te respondemos por ahí."}
+function fiestasAbrir(){if(fConf&&fConf.firma!==firmaPedido())fiestasReset();fiestasPaso(!!fConf)}
 function fiestasReset(){fConf=null;fExtra="";const l=document.getElementById("co-comp-lbl");l.classList.remove("ok");l.textContent="Subir foto o PDF del comprobante";fCompEst("");document.getElementById("co-comp-sin").hidden=true;fiestasPaso(false)}
-function fiestasPie(msg,hayErr){fMsg=msg;coConf.setAttribute("aria-disabled",String(hayErr));if(!fConf)fiestasPaso(false);
-  coWa2.href=`https://wa.me/${WA}?text=${encodeURIComponent(msg.replace("Quiero hacer este pedido","Confirmo mi pedido")+fExtra)}`}
+function fiestasPie(msg,hayErr){fMsg=msg;coConf.setAttribute("aria-disabled",String(hayErr));
+  coWa2.href=`https://wa.me/${WA}?text=${encodeURIComponent(msg.replace("Quiero hacer este pedido","Confirmo mi pedido").replace("\n\nTotal estimado","\n\nTotal")+fExtra)}`}
 function fCompEst(t,mal){const e=document.getElementById("co-comp-est");e.textContent=t;e.hidden=!t;e.classList.toggle("mal",!!mal)}
 function fCompListo(ok){coWa2.setAttribute("aria-disabled",String(!ok))}
-coConf.addEventListener("click",()=>{if(fechaSel&&!fechaOk(fechaSel)){pintarFechas();pintarHoras()}actualizarCheckout();if(!mostrarErrores())return;
+coConf.addEventListener("click",()=>{if(fechaSel&&!fechaOk(fechaSel)){fechaSel=null;pintarFechas();pintarHoras()}actualizarCheckout();if(!mostrarErrores())return;
   let total=0;const lin=[];pedido.forEach(it=>{total+=it.q*it.p;lin.push(`${it.q} × ${it.l}`)});
   if(!idTienda)idTienda=nuevoId("w");const {nombre,cel}=datos(),fx=diaF(fechaSel),tr=pagoSel==="Transferencia";
   registrar({id:idTienda,tipo:"Retiro en el local",fecha:fechaSel,hora:`${horaSel} a ${horaSel+1} h`,cliente:nombre,celular:cel,pedido:lin.join("\n"),total,notas:[`Menú de fiestas (${fx.nombre})`,`Pago elegido: ${pagoSel}`,"Pago: pendiente (todavía no confirmado)"].join("\n"),mensaje:fMsg});
   fConf={firma:firmaPedido()};
-  document.getElementById("co-pg-tit").textContent=tr?`Transferí ${fmt(total)} para confirmar tu pedido`:"Pasá por el local a pagarlo";
+  document.getElementById("co-pg-tit").textContent=tr?`Transferí ${fmt(total)} para agendar tu pedido`:"Pasá por el local a pagarlo";
   document.getElementById("co-pg-res").textContent=`${fx.nombre} · retiro el ${fechaTexto().toLowerCase()}, de ${horaSel} a ${horaSel+1} h`;
   document.getElementById("co-cuenta").hidden=!tr;document.getElementById("co-comp").hidden=!tr;document.getElementById("co-local").hidden=tr;
   fCompListo(!tr);
-  document.getElementById("co-pg-aviso").textContent=tr?"Hacé la transferencia, subí el comprobante y envianos el mensaje por WhatsApp. Con eso tu pedido queda confirmado.":`Tu pedido queda confirmado cuando pases por el local a pagarlo (antes del ${txtCierre(fx).replace(/ a las.*/,"")}). Tocá el botón de abajo para avisarnos por WhatsApp.`;
+  document.getElementById("co-pg-aviso").textContent=tr?"Hacé la transferencia, subí el comprobante y envianos el mensaje por WhatsApp. Con eso tu pedido queda agendado.":`Tu pedido queda agendado cuando pases por el local a pagarlo, con tarjeta o efectivo, antes del ${txtCierre(fx)} a las 19 h. Tocá el botón de abajo para avisarnos por WhatsApp.`;
   coWa2.textContent=tr?"Ya transferí · Enviar por WhatsApp":"Enviar pedido por WhatsApp";
   actualizarCheckout();fiestasPaso(true);document.getElementById("co-pagar").scrollTop=0});
 document.getElementById("co-cuenta").addEventListener("click",e=>{const b=e.target.closest(".copiar");if(!b)return;const ok=()=>{b.textContent="Copiado";setTimeout(()=>b.textContent="Copiar",1600)};
-  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(b.dataset.c).then(ok,ok);else ok()});
-function fAchicar(file){return new Promise(res=>{const u=URL.createObjectURL(file),im=new Image();
-  im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res({tipo:"image/jpeg",datos:c.toDataURL("image/jpeg",.82).split(",")[1]})};
-  im.onerror=()=>{URL.revokeObjectURL(u);res(null)};im.src=u})}
-function fBase64(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(",")[1]);r.onerror=rej;r.readAsDataURL(file)})}
+  const sel=()=>{const r=document.createRange();r.selectNodeContents(b.previousElementSibling);const s=getSelection();s.removeAllRanges();s.addRange(r)};
+  try{navigator.clipboard.writeText(b.dataset.c).then(ok,sel)}catch(err){sel()}});
 document.getElementById("co-comp-file").addEventListener("change",async e=>{const file=e.target.files[0];e.target.value="";if(!file)return;
-  const lbl=document.getElementById("co-comp-lbl"),pdf=file.type==="application/pdf";
-  if(!pdf&&!/^image\//.test(file.type)){fCompEst("Subí una foto o un PDF del comprobante.",true);return}
-  if(file.size>15*1024*1024){fCompEst("El archivo es muy pesado. Probá con una captura de pantalla del comprobante.",true);return}
-  lbl.classList.add("cargando");lbl.textContent="Subiendo…";fCompEst("");
-  try{
-    let d=pdf?{tipo:"application/pdf",datos:await fBase64(file)}:await fAchicar(file);
-    if(!d){if(!/^image\/(jpeg|png|webp|heic|heif)$/.test(file.type))throw new Error("formato");d={tipo:file.type,datos:await fBase64(file)}}
-    if(d.datos.length>11*1024*1024)throw new Error("tamaño");
-    const body=JSON.stringify({accion:"comprobante",id:idTienda,tipo:d.tipo,datos:d.datos});
-    let ok=false;
-    try{const r=await fetch(REGISTRO,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body});ok=!!(await r.json()).ok}
-    catch(err){await fetch(REGISTRO,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body});ok=true}
-    if(!ok)throw new Error("servidor");
+  const lbl=document.getElementById("co-comp-lbl");lbl.classList.add("cargando");lbl.textContent="Subiendo…";fCompEst("");
+  try{await subirComprobante(file,idTienda);
     lbl.classList.add("ok");lbl.textContent="Cambiar comprobante";fCompEst(`✓ Recibimos tu comprobante (${file.name}).`);
     fExtra="\n\nYa hice la transferencia. El comprobante quedó subido en la web.";actualizarCheckout();fCompListo(true);document.getElementById("co-comp-sin").hidden=true;
-  }catch(err){fCompEst("No pudimos subir el comprobante. Probá de nuevo o, si no podés, mandalo por WhatsApp.",true);document.getElementById("co-comp-sin").hidden=false;if(!lbl.classList.contains("ok"))lbl.textContent="Subir foto o PDF del comprobante"}
+  }catch(err){fCompEst(err.aviso||"No pudimos subir el comprobante. Probá de nuevo o, si no podés, mandalo por WhatsApp.",true);if(!err.aviso)document.getElementById("co-comp-sin").hidden=false;if(!lbl.classList.contains("ok"))lbl.textContent="Subir foto o PDF del comprobante"}
   finally{lbl.classList.remove("cargando")}});
 document.getElementById("co-comp-sin").addEventListener("click",()=>{fExtra="\n\nYa hice la transferencia. Les mando el comprobante por acá.";actualizarCheckout();fCompListo(true);fCompEst("Mandanos el comprobante en el chat de WhatsApp junto con el mensaje.");document.getElementById("co-comp-sin").hidden=true});
 coWa2.addEventListener("click",e=>{if(coWa2.getAttribute("aria-disabled")==="true"){e.preventDefault();fCompEst("Primero subí el comprobante de la transferencia.",true);return}
   const tr=pagoSel==="Transferencia";
-  mostrarGracias(co.querySelector(".co-panel"),coWa2.href,()=>{pedido.clear();fechaSel=null;horaSel=null;pagoSel=null;pintarPago();idTienda=null;fiestasReset();render()},tr?"¡Gracias! Tu pedido de fiestas quedó confirmado :)":"¡Gracias! Tu pedido queda confirmado cuando pases a pagarlo por el local.")});
+  mostrarGracias(co.querySelector(".co-panel"),coWa2.href,()=>{pedido.clear();fechaSel=null;horaSel=null;pagoSel=null;pintarPago();idTienda=null;fiestasReset();render();pintarCartel()},tr?"¡Gracias! Tu pedido de fiestas quedó agendado :)":"¡Gracias! Tu pedido de fiestas queda agendado cuando pases a pagarlo por el local.")});
+
+/* Comprobante de transferencia del pedido de fiestas: se achica, se sube a la carpeta de Drive y queda en la fila del pedido */
+function achicarImg(file){return new Promise(res=>{const u=URL.createObjectURL(file),im=new Image();
+  im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res({tipo:"image/jpeg",datos:c.toDataURL("image/jpeg",.82).split(",")[1]})};
+  im.onerror=()=>{URL.revokeObjectURL(u);res(null)};im.src=u})}
+function aBase64(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(",")[1]);r.onerror=rej;r.readAsDataURL(file)})}
+async function subirComprobante(file,id){const pdf=file.type==="application/pdf",aviso=t=>Object.assign(new Error(t),{aviso:t});
+  if(!pdf&&!/^image\//.test(file.type))throw aviso("Subí una foto o un PDF del comprobante.");
+  if(file.size>15*1024*1024)throw aviso("El archivo es muy pesado. Probá con una captura de pantalla del comprobante.");
+  let d=pdf?{tipo:"application/pdf",datos:await aBase64(file)}:await achicarImg(file);
+  if(!d){if(!/^image\/(jpeg|png|webp|heic|heif)$/.test(file.type))throw new Error("formato");d={tipo:file.type,datos:await aBase64(file)}}
+  if(d.datos.length>11*1024*1024)throw new Error("tamaño");
+  const body=JSON.stringify({accion:"comprobante",id,tipo:d.tipo,datos:d.datos});
+  let ok=false;
+  try{const r=await fetch(REGISTRO,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body});ok=!!(await r.json()).ok}
+  catch(err){await fetch(REGISTRO,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body});ok=true}
+  if(!ok)throw new Error("servidor")}
 
 /* ── Desayunos a domicilio ── */
 (function(){
@@ -2001,7 +2258,7 @@ coWa2.addEventListener("click",e=>{if(coWa2.getAttribute("aria-disabled")==="tru
   function fechas(){let h="",n=0;const d=ahora();d.setHours(12,0,0,0);
     const tarde=ahora().getHours()>=19;
     if(fecha){const [fy,fm,fd]=fecha.split("-").map(Number);const t=ahora();t.setHours(12,0,0,0);const lim=new Date(t);lim.setDate(t.getDate()+(tarde?2:1));if(new Date(fy,fm-1,fd,12)<lim)fecha=null}
-    for(let i=(tarde?2:1);i<24&&n<12;i++){const x=new Date(d);x.setDate(d.getDate()+i);const w=x.getDay();if(w<2||w>6)continue;const k=iso(x);
+    for(let i=(tarde?2:1);i<24&&n<12;i++){const x=new Date(d);x.setDate(d.getDate()+i);const w=x.getDay();const k=iso(x);if(w<2||w>6||sinDesayuno(k))continue;
       h+=`<button type="button" data-f="${k}" aria-pressed="${fecha===k}"><small>${i===1?"Mañana":DC[w]}</small>${x.getDate()} ${MES[x.getMonth()]}</button>`;n++}
     $("ds-fechas").innerHTML=h}
   function horas(){$("ds-horas").innerHTML=HS.map((x,i)=>`<button type="button" data-h="${i}" aria-pressed="${hora===i}">${x}</button>`).join("")}
@@ -2014,7 +2271,7 @@ coWa2.addEventListener("click",e=>{if(coWa2.getAttribute("aria-disabled")==="tru
   let mesCal=null;
   /* Fechas habilitadas a mano aunque ya pasó el corte de las 19 h del día anterior (formato AAAA-MM-DD) */
   const DES_HABILITADAS=["2026-11-19"];
-  function habil(x){const w=x.getDay();if(DES_HABILITADAS.includes(iso(x))&&x>hoy0())return true;return w>=2&&w<=6&&x>=minFecha()}
+  function habil(x){const w=x.getDay();if(sinDesayuno(iso(x)))return false;if(DES_HABILITADAS.includes(iso(x))&&x>hoy0())return true;return w>=2&&w<=6&&x>=minFecha()}
   function cal(){
     const box=$("ds-cal"),min=minFecha();
     if(!mesCal)mesCal=new Date(min.getFullYear(),min.getMonth(),1);
@@ -2123,14 +2380,13 @@ coWa2.addEventListener("click",e=>{if(coWa2.getAttribute("aria-disabled")==="tru
   }
 })();
 
-document.getElementById("p-vaciar").addEventListener("click",()=>{pedido.clear();render()});
-iniciado=true;
+document.getElementById("p-vaciar").addEventListener("click",()=>{pedido.clear();render();pintarCartel()});
+scriptListo=true;pintarPasos();
 render();
 
-let links=[...document.querySelectorAll("nav.indice a")];
+const links=[...document.querySelectorAll("nav.indice a")];
 const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle("activa",a.getAttribute("href")==="#"+en.target.id));const a=links.find(a=>a.classList.contains("activa"));if(a&&a.scrollIntoView){const ul=a.closest("ul");ul.scrollTo({left:a.offsetLeft-ul.offsetLeft-16,behavior:"smooth"})}}})},{rootMargin:"-45% 0px -50% 0px"});
 document.querySelectorAll("section.cat").forEach(s=>io.observe(s));
-window.reobservar=()=>{io.disconnect();links=[...document.querySelectorAll("nav.indice a")];document.querySelectorAll("section.cat").forEach(s=>io.observe(s))};
 
 (function(){
   const hero=document.querySelector(".portada"),baj=document.getElementById("bajada");
