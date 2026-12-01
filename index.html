@@ -1753,7 +1753,7 @@ const MENU_FIESTAS=[
  /* En fiestas las tablas llevan focaccia en vez de bagels */
  ...["Tabla chica","Tabla grande"].map(n=>{const t=tomar("picada",n);return t&&{...t,d:t.d.replace("bagels","focaccia")}}),
  tomar("panaderia","Pitas"),
- {...tomar("tortas","Pavlova",["28 cm"]),lado:0,u:"Grande · 28 cm"},
+ {...tomar("tortas","Pavlova",["20 cm","28 cm"]),lado:0},
  /* PENDIENTE: foto del Panettone (va en fotos/). */
  {n:"Panettone",v:[["Panettone",790]]},
  {n:"Budín inglés",v:[["Budín inglés",600]]},
