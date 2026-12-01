@@ -1750,8 +1750,8 @@ const sinDesayuno=k=>CERRADOS.includes(k)||!!FIESTAS.dias.find(x=>x.f===k);
 function tomar(cat,n,vs){const c=C.find(x=>x.id===cat),p=c&&c.items.find(x=>x.n===n);if(!p)return null;const q={...p,b:cat};if(vs)q.v=p.v.filter(v=>vs.includes(v[0]));return q}
 FOTOS["fiestas|Budín inglés"]=["fiestas-budin-ingles-entero","fiestas-budin-ingles"];
 const MENU_FIESTAS=[
- tomar("picada","Tabla chica"),
- tomar("picada","Tabla grande"),
+ /* En fiestas las tablas llevan focaccia en vez de bagels */
+ ...["Tabla chica","Tabla grande"].map(n=>{const t=tomar("picada",n);return t&&{...t,d:t.d.replace("bagels","focaccia")}}),
  tomar("panaderia","Pitas"),
  {...tomar("tortas","Pavlova",["28 cm"]),lado:0,u:"Grande · 28 cm"},
  /* PENDIENTE: foto del Panettone (va en fotos/). */
