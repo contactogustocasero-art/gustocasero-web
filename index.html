@@ -2328,16 +2328,26 @@ async function subirComprobante(file,id){const pdf=file.type==="application/pdf"
   $("ds-dir").addEventListener("input",()=>{if(punto||!$("ds-est").hidden){punto=null;zonaP=null;$("ds-res").hidden=true;if(pin&&mapa){mapa.removeLayer(pin);pin=null}estado("","");actualizar()}});
   $("ds-res").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const ul=$("ds-res");ul.hidden=true;elegir(ul._l[+b.dataset.i],/\d/.test($("ds-dir").value))});
   let idDes=null;
+  /* Pase de excepción: un link con ?pase=CÓDIGO deja enviar UN pedido de desayuno por transferencia sin pagar antes.
+     Sirve una sola vez por dispositivo y hasta la fecha indicada. Para quitarlo, borrá el código de la lista. */
+  const PASES_DES={"DES8K3Q":"2026-12-31"};
+  const paseCod=(new URLSearchParams(location.search).get("pase")||"").trim().toUpperCase();
+  const paseOk=()=>{const v=PASES_DES[paseCod];if(!v||iso(ahora())>v)return false;try{return !localStorage.getItem("pase-usado-"+paseCod)}catch(err){return true}};
+  const paseUsar=()=>{try{localStorage.setItem("pase-usado-"+paseCod,"1")}catch(err){}};
   /* Paso 1: confirmar. El pedido entra al registro antes de mostrar cómo pagar */
   $("ds-confirmar").addEventListener("click",()=>{intento=true;actualizar();if(!marcar(true))return;
     const pg=radio("pago"),tr=pg===TRANSF,op=f.querySelector('input[name="opcion"]:checked');
     const total=op?op.closest("label").querySelector("em").textContent:"";
-    regDes("Pago: pendiente (todavía no confirmado)");
-    confirmado=true;extraWA="";actualizar();
+    const pase=tr&&paseOk();
+    regDes(pase?`Pago: pendiente · SIN PAGO PREVIO, excepción autorizada (pase ${paseCod})`:"Pago: pendiente (todavía no confirmado)");
+    confirmado=true;extraWA=pase?`\n\nPedido sin pago previo, autorizado por Gusto Casero (pase ${paseCod}). Coordinamos el pago por acá.`:"";actualizar();
     $("ds-pg-tit").textContent=tr?`Transferí ${total} para agendarlo`:"Pasá por el local a pagarlo";
     $("ds-pg-res").textContent=`Desayuno ${radio("opcion")}${$("ds-vegchk").checked?" vegetariano":""} · ${fechaTxt()}, ${HS[hora]} h`;
     $("ds-cuenta").hidden=!tr;$("ds-comp").hidden=!tr;$("ds-local").hidden=tr;
-    compListo(!tr);
+    compListo(!tr||pase);
+    if(pase){$("ds-pg-tit").textContent="Tu pedido puede salir sin pago previo";$("ds-comp").hidden=true;
+      $("ds-pg-aviso").textContent=`Te habilitamos este pedido sin pagar antes. Tocá el botón de abajo para enviarlo por WhatsApp y coordinamos el pago (${total}) por ahí. Si preferís, ya podés transferir a la cuenta de arriba.`;
+      wa2.textContent="Enviar pedido por WhatsApp";pasoPago(true);$("ds-pagar").scrollTop=0;return}
     $("ds-pg-aviso").textContent=tr?"Hacé la transferencia, subí el comprobante y envianos el mensaje por WhatsApp. Con eso tu pedido queda agendado.":"Tu pedido queda agendado una vez que pases por el local a pagarlo. Tocá el botón de abajo para avisarnos por WhatsApp.";
     wa2.textContent=tr?"Ya transferí · Enviar por WhatsApp":"Enviar pedido por WhatsApp";
     pasoPago(true);$("ds-pagar").scrollTop=0;
@@ -2370,8 +2380,8 @@ async function subirComprobante(file,id){const pdf=file.type==="application/pdf"
     finally{lbl.classList.remove("cargando")}});
   $("ds-comp-sin").addEventListener("click",()=>{extraWA="\n\nYa hice la transferencia. Les mando el comprobante por acá.";actualizar();compListo(true);compEstado("Mandanos el comprobante en el chat de WhatsApp junto con el mensaje.");$("ds-comp-sin").hidden=true});
   /* Paso 2: el WhatsApp es solo la confirmación */
-  wa2.addEventListener("click",e=>{if(wa2.getAttribute("aria-disabled")==="true"){e.preventDefault();compEstado("Primero subí el comprobante de la transferencia.",true);return}const tr=radio("pago")===TRANSF;
-    mostrarGracias(pan.querySelector(".co-panel"),wa2.href,limpiarDes,tr?"¡Gracias! Tu desayuno quedó agendado :)":"¡Gracias! Tu desayuno queda agendado cuando pases a pagarlo por el local.")});
+  wa2.addEventListener("click",e=>{if(wa2.getAttribute("aria-disabled")==="true"){e.preventDefault();compEstado("Primero subí el comprobante de la transferencia.",true);return}const tr=radio("pago")===TRANSF,pase=tr&&extraWA.includes("(pase ");if(pase)paseUsar();
+    mostrarGracias(pan.querySelector(".co-panel"),wa2.href,limpiarDes,pase?"¡Gracias! Recibimos tu desayuno, coordinamos el pago por WhatsApp :)":tr?"¡Gracias! Tu desayuno quedó agendado :)":"¡Gracias! Tu desayuno queda agendado cuando pases a pagarlo por el local.")});
   function regDes(aviso){
     const v=vals(),op=f.querySelector('input[name="opcion"]:checked'),precio=op?+(op.closest("label").querySelector("em")?.textContent||"").replace(/\D/g,""):0;
     if(!idDes)idDes=nuevoId("d");
