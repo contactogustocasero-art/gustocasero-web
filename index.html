@@ -1752,6 +1752,9 @@ FOTOS["fiestas|Budín inglés"]=["fiestas-budin-ingles-entero","fiestas-budin-in
 const MENU_FIESTAS=[
  /* En fiestas las tablas llevan focaccia en vez de bagels */
  ...["Tabla chica","Tabla grande"].map(n=>{const t=tomar("picada",n);return t&&{...t,d:t.d.replace("bagels","focaccia")}}),
+ /* Dips por separado, frutos escarchados y los dos galletones (mismos precios y fotos que en la carta) */
+ tomar("picada","Dips"),
+ tomar("picada","Galletones y frutos secos"),
  tomar("panaderia","Pitas"),
  {...tomar("tortas","Pavlova",["20 cm","28 cm"]),lado:0},
  /* PENDIENTE: foto del Panettone (va en fotos/). */
