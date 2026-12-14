@@ -1762,7 +1762,7 @@ const MENU_FIESTAS=[
  tomar("picada","Galletones y frutos secos"),
  tomar("panaderia","Pitas"),
  {...tomar("tortas","Pavlova",["20 cm","28 cm"]),lado:0},
- {n:"Panettone",v:[["Panettone",790]]},
+ {n:"Panettone",v:[["Panettone",720]]},
  {n:"Budín inglés",v:[["Budín inglés",600]]},
  /* Postres individuales en caja de 6 o de 12, mezclando variedades (sin mínimo por variedad). Precio por unidad: pu.
     Selección de variedades para las fiestas (mismos nombres que en la carta). */
@@ -1798,6 +1798,10 @@ const rangoHoras=x=>`${x.horas[0]} a ${x.horas[x.horas.length-1]+1} h`;
 /* Dos pedidos separados: el de la carta de siempre y el de fiestas. Se intercambian al entrar o salir de la pantalla de fiestas. */
 let modo="carta",guardado=new Map(),scriptListo=false;
 if(fiestasActivas())C.unshift({id:"fiestas",nombre:"Fin de año",titulo:tituloF(),ilus:"arbol",eyebrow:"",intro:"",pie:'<div id="fiestas-cab" class="fx-pie"></div>',items:MENU_FIESTAS});
+/* Especial diciembre: primera sección de la carta, con Panettone y Budín inglés (mismos precios y fotos que en fiestas). Hasta el 31 de diciembre de 2026 inclusive. */
+if(ahora()<new Date(2027,0,1)){
+  C.unshift({id:"diciembre",nombre:"Especial diciembre",ilus:"arbol",intro:"",items:[{n:"Panettone",lado:1,v:[["Panettone",720]]},{n:"Budín inglés",lado:1,v:[["Budín inglés",600]]}]});
+  FOTOS["diciembre|Panettone"]=FOTOS["fiestas|Panettone"];FOTOS["diciembre|Budín inglés"]=FOTOS["fiestas|Budín inglés"]}
 C.forEach(c=>{
   if(GRUPOS[c.id]){const g=c.items[0];c.items=g.v.map((v,j)=>{const vf=VAR[c.id+"|"+v[0]];return{n:v[0],u:g.u,v:[[v[0],v[1]]],k:`${c.id}-0-${j}`,et:`${g.n}: ${v[0]}`,foto:vf?`dulce-${vf}`:null}})}
   idx+=`<li><a href="#${c.id}">${c.nombre}</a></li>`;
@@ -1919,7 +1923,7 @@ document.querySelector(".menu-logo").innerHTML=document.querySelector(".etiqueta
 
 /* Categorías con foto: cada tarjeta lleva directo a su sección de la carta */
 (function(){
-  const F={panaderia:"panaderia-croissants.jpg",picada:"picada-tabla-grande.jpg",te:"te-roll-canela.jpg",dulces:"dulces-caja.jpg",tartas:"tartas-lemon-pie-c.jpg",tortas:"tortas-torta-alfajor-de-chocolate-y-nuez-c.jpg",desayunos:"desayunos-desayuno-compartir-alto.jpg",eventos:"panaderia-sandwiches-romero.jpg"};
+  const F={diciembre:"fiestas-panettone.jpg",panaderia:"panaderia-croissants.jpg",picada:"picada-tabla-grande.jpg",te:"te-roll-canela.jpg",dulces:"dulces-caja.jpg",tartas:"tartas-lemon-pie-c.jpg",tortas:"tortas-torta-alfajor-de-chocolate-y-nuez-c.jpg",desayunos:"desayunos-desayuno-compartir-alto.jpg",eventos:"panaderia-sandwiches-romero.jpg"};
   const cats=C.filter(c=>c.id!=="fiestas").map(c=>[c.id,c.nombre]);
   document.getElementById("dest-lista").innerHTML=cats.map(([id,nombre],i)=>`<li><a href="#${id}"><span class="dest-foto${F[id].endsWith(".webp")?" recorte":""}"><img src="fotos/${F[id]}" alt="" loading="lazy"></span><span class="dest-txt"><strong>${nombre}</strong><span class="dest-ver" aria-hidden="true">Ver &#8594;</span></span></a></li>`).join("");
 })();
