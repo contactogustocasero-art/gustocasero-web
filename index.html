@@ -1336,7 +1336,7 @@ nav.indice ul a[href="#fiestas"]::before,#menu-carta a[href="#fiestas"]::before{
           <legend>Forma de pago</legend>
           <div class="chips" id="co-pago"><button type="button" data-p="Transferencia" aria-pressed="false">Transferencia</button><button type="button" data-p="Efectivo al retirar" aria-pressed="false">Efectivo al retirar</button><button type="button" data-p="Tarjeta al retirar" aria-pressed="false">Tarjeta al retirar</button></div>
           <p class="err" id="e-pago" hidden>Elegí cómo vas a pagar.</p>
-          <p class="ayuda" id="co-pago-nota" hidden>Los pedidos de fiestas se confirman con el pago hecho: por transferencia o pasando por el local a pagarlo.</p>
+          <p class="ayuda" id="co-pago-nota" hidden></p>
         </fieldset>
         <p class="co-aviso" id="co-aviso" hidden>Para pedidos con 24 horas de anticipación o menos, vas a recibir una confirmación nuestra por WhatsApp.</p>
         <p class="co-local">Retiro en el local: Solano García 2405.</p>
@@ -1359,7 +1359,7 @@ nav.indice ul a[href="#fiestas"]::before,#menu-carta a[href="#fiestas"]::before{
         <p class="comp-est" id="co-comp-est" aria-live="polite" hidden></p>
         <button type="button" class="comp-sin" id="co-comp-sin" hidden>No puedo subirlo, lo mando por WhatsApp</button>
       </div>
-      <div class="cuenta" id="co-local"><p class="cuenta-tit">Pago en el local</p><p class="pg-local">Solano García 2405<br>Martes a sábado, de 9 a 19 h<br>Efectivo o tarjeta</p></div>
+      <div class="cuenta" id="co-local"><p class="cuenta-tit">Pago en el local</p><p class="pg-local">Solano García 2405<br>Martes a sábado, de 9 a 19 h<br>Efectivo o tarjeta<br><strong>No se cobra al retirar</strong></p></div>
       <p class="co-aviso" id="co-pg-aviso"></p>
     </div>
     <div class="co-foot">
@@ -1736,6 +1736,8 @@ const FIESTAS={
  hasta:"2027-01-01",
  /* Cómo se anuncia en el inicio: "A" tarjeta destacada en «Nuestra carta», "B" franja de color, "C" aviso fino arriba de todo */
  cartel:"B",
+ /* Hasta cuándo se puede pasar por el local a pagar (efectivo o tarjeta), para los dos días. Después queda solo transferencia. */
+ pagoLocal:"2026-12-19T19:00",
  dias:[
   {f:"2026-12-24",nombre:"Nochebuena",titulo:"Navidad",cierre:"2026-12-22T19:00",horas:[11,12,13,14,15]},
   {f:"2026-12-31",nombre:"Fin de Año",titulo:"Fin de Año",cierre:"2026-12-29T19:00",horas:[11,12,13,14,15]}
@@ -1749,6 +1751,9 @@ const sinDesayuno=k=>CERRADOS.includes(k)||!!FIESTAS.dias.find(x=>x.f===k);
    tomar("categoría de la carta","producto",["variedades que se incluyen"]) — sin variedades = todas. */
 function tomar(cat,n,vs){const c=C.find(x=>x.id===cat),p=c&&c.items.find(x=>x.n===n);if(!p)return null;const q={...p,b:cat};if(vs)q.v=p.v.filter(v=>vs.includes(v[0]));return q}
 FOTOS["fiestas|Budín inglés"]=["fiestas-budin-ingles-entero","fiestas-budin-ingles"];
+/* En fiestas la Tabla chica lleva focaccia: su propia foto */
+FOTOS["fiestas|Tabla chica"]="fiestas-tabla-chica";
+FOTOS["fiestas|Panettone"]=["fiestas-panettone","fiestas-panettone-corte"];
 const MENU_FIESTAS=[
  /* En fiestas las tablas llevan focaccia en vez de bagels */
  ...["Tabla chica","Tabla grande"].map(n=>{const t=tomar("picada",n);return t&&{...t,d:t.d.replace("bagels","focaccia")}}),
@@ -1757,7 +1762,6 @@ const MENU_FIESTAS=[
  tomar("picada","Galletones y frutos secos"),
  tomar("panaderia","Pitas"),
  {...tomar("tortas","Pavlova",["20 cm","28 cm"]),lado:0},
- /* PENDIENTE: foto del Panettone (va en fotos/). */
  {n:"Panettone",v:[["Panettone",790]]},
  {n:"Budín inglés",v:[["Budín inglés",600]]},
  /* Postres individuales en caja de 6 o de 12, mezclando variedades (sin mínimo por variedad). Precio por unidad: pu.
@@ -1816,7 +1820,7 @@ C.forEach(c=>{
     const mp=(p.u&&/^x(\d+)$/.test(p.u))?+p.u.slice(1):(p.min||1);
     const chip=mp>1?`Mínimo ${mp} unidades`:(p.u||"");
     const porFila=p.v.some(v=>((p.b||c.id)+"|"+p.n+"|"+v[0]) in FILA);
-    const fs=FOTOS[(p.b||c.id)+"|"+p.n];
+    const fs=FOTOS[c.id+"|"+p.n]||FOTOS[(p.b||c.id)+"|"+p.n];
     const lista=fs?[].concat(fs):[];
     const fotoF=p.foto?`<div class="fotos"><button type="button" class="foto" data-big="fotos/${p.foto}.webp" aria-label="Ver foto de ${esc(p.n)}"><img src="fotos/${p.foto}.webp" alt="${esc(p.n)}" loading="lazy" width="600" height="600"></button></div>`:lista.length?`<div class="fotos">${lista.map(f=>`<button type="button" class="foto" data-big="fotos/${f}.jpg" aria-label="Ver foto de ${esc(p.n)}"><img src="fotos/${f}.jpg" alt="${esc(p.n)}" loading="lazy" width="600" height="600"></button>`).join("")}</div>`:null;
     const foto=fotoF||(lista.length?`<div class="fotos">${lista.map(f=>`<button type="button" class="foto" data-big="fotos/${f}.jpg" aria-label="Ver foto de ${esc(p.n)}"><img src="fotos/${f}${p.grande?"":GALERIA.includes(c.id)?"-c":"-t"}.jpg"${p.grande||GALERIA.includes(c.id)?"":` srcset="fotos/${f}-t.jpg 360w, fotos/${f}.jpg 1100w" sizes="(max-width:520px) 92vw, 210px"`} alt="${esc(p.n)}" loading="lazy" width="360" height="360"></button>`).join("")}</div>`:(fs===""?`<div aria-hidden="true"></div>`:`<div class="foto vacia" aria-hidden="true">${svg}</div>`));
@@ -2135,10 +2139,16 @@ document.getElementById("co-fechas").addEventListener("click",e=>{const b=e.targ
   if(b.dataset.c){consultaSel=b.dataset.c;fechaSel=null;pintarFechas();document.getElementById("e-fecha").hidden=true;actualizarCheckout();const h=document.getElementById("co-hoy");h.scrollIntoView({block:"nearest",behavior:"smooth"});return}
   consultaSel=null;fechaSel=b.dataset.f;pintarFechas();pintarHoras();document.getElementById("e-fecha").hidden=true;actualizarCheckout()});
 document.getElementById("co-horas").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;horaSel=+b.dataset.h;pintarHoras();document.getElementById("e-hora").hidden=true;actualizarCheckout()});
-const PAGOS={carta:["Transferencia","Efectivo al retirar","Tarjeta al retirar"],fiestas:["Transferencia","Pago en el local (antes del retiro)"]};
-function pintarPago(){const ops=PAGOS[modo],box=document.getElementById("co-pago");if(pagoSel&&!ops.includes(pagoSel))pagoSel=null;
-  if(box.dataset.modo!==modo){box.dataset.modo=modo;box.innerHTML=ops.map(o=>`<button type="button" data-p="${o}" aria-pressed="false">${o}</button>`).join("")}
-  document.getElementById("co-pago-nota").hidden=modo!=="fiestas";
+/* Fiestas: pagar en el local es pasar ANTES (hasta FIESTAS.pagoLocal); el día del retiro no se cobra. Después, solo transferencia. */
+const PAGO_LOCAL="Paso antes por el local a pagar";
+const pagoLocalAbierto=()=>ahora()<new Date(FIESTAS.pagoLocal);
+const diaPagoLocal=()=>{const c=new Date(FIESTAS.pagoLocal);return `${DIASL[c.getDay()]} ${c.getDate()}`};
+const txtPagoLocal=()=>`${diaPagoLocal()} a las ${new Date(FIESTAS.pagoLocal).getHours()} h`;
+const PAGOS={carta:["Transferencia","Efectivo al retirar","Tarjeta al retirar"],fiestas:()=>pagoLocalAbierto()?["Transferencia",PAGO_LOCAL]:["Transferencia"]};
+function pintarPago(){const ops=modo==="fiestas"?PAGOS.fiestas():PAGOS.carta,box=document.getElementById("co-pago"),clave=modo+ops.length;if(pagoSel&&!ops.includes(pagoSel))pagoSel=null;
+  if(box.dataset.modo!==clave){box.dataset.modo=clave;box.innerHTML=ops.map(o=>`<button type="button" data-p="${o}" aria-pressed="false">${o}${o===PAGO_LOCAL?`<small>efectivo o tarjeta · hasta el ${txtPagoLocal()}</small>`:""}</button>`).join("")}
+  const nota=document.getElementById("co-pago-nota");nota.hidden=modo!=="fiestas";
+  if(modo==="fiestas")nota.textContent=pagoLocalAbierto()?`Para pagar con tarjeta o efectivo, es necesario que pases por el local a hacer el pago. Tenés tiempo hasta el ${txtPagoLocal()}. Si preferís confirmar sin pasar por el local, podés hacerlo por transferencia. El día del retiro solo entregamos el pedido.`:"Los pedidos de fiestas se confirman con la transferencia hecha. El día del retiro solo entregamos el pedido.";
   document.querySelectorAll("#co-pago button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.p===pagoSel)))}
 document.getElementById("co-pago").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;pagoSel=b.dataset.p;pintarPago();document.getElementById("e-pago").hidden=true;actualizarCheckout()});
 document.getElementById("co-form").addEventListener("input",e=>{const k=e.target.id==="co-nombre"?"nombre":"cel";if(e.target.getAttribute("aria-invalid")==="true"&&!errores()[k]){e.target.setAttribute("aria-invalid","false");document.getElementById("e-"+k).hidden=true}actualizarCheckout()});
@@ -2173,11 +2183,11 @@ coConf.addEventListener("click",()=>{if(fechaSel&&!fechaOk(fechaSel)){fechaSel=n
   if(!idTienda)idTienda=nuevoId("w");const {nombre,cel}=datos(),fx=diaF(fechaSel),tr=pagoSel==="Transferencia";
   registrar({id:idTienda,tipo:"Retiro en el local",fecha:fechaSel,hora:`${horaSel} a ${horaSel+1} h`,cliente:nombre,celular:cel,pedido:lin.join("\n"),total,notas:[`Menú de fiestas (${fx.nombre})`,`Pago elegido: ${pagoSel}`,"Pago: pendiente (todavía no confirmado)"].join("\n"),mensaje:fMsg});
   fConf={firma:firmaPedido()};
-  document.getElementById("co-pg-tit").textContent=tr?`Transferí ${fmt(total)} para agendar tu pedido`:"Pasá por el local a pagarlo";
+  document.getElementById("co-pg-tit").textContent=tr?`Transferí ${fmt(total)} para agendar tu pedido`:`Pasá por el local a pagarlo hasta el ${diaPagoLocal()}`;
   document.getElementById("co-pg-res").textContent=`${fx.nombre} · retiro el ${fechaTexto().toLowerCase()}, de ${horaSel} a ${horaSel+1} h`;
   document.getElementById("co-cuenta").hidden=!tr;document.getElementById("co-comp").hidden=!tr;document.getElementById("co-local").hidden=tr;
   fCompListo(!tr);
-  document.getElementById("co-pg-aviso").textContent=tr?"Hacé la transferencia, subí el comprobante y envianos el mensaje por WhatsApp. Con eso tu pedido queda agendado.":`Tu pedido queda agendado cuando pases por el local a pagarlo, con tarjeta o efectivo, antes del ${txtCierre(fx)} a las 19 h. Tocá el botón de abajo para avisarnos por WhatsApp.`;
+  document.getElementById("co-pg-aviso").textContent=tr?"Hacé la transferencia, subí el comprobante y envianos el mensaje por WhatsApp. Con eso tu pedido queda agendado.":`Tu pedido queda agendado cuando pases por el local a pagarlo, con tarjeta o efectivo. Tenés tiempo hasta el ${txtPagoLocal()}. El día del retiro solo entregamos el pedido. Tocá el botón de abajo para avisarnos por WhatsApp.`;
   coWa2.textContent=tr?"Ya transferí · Enviar por WhatsApp":"Enviar pedido por WhatsApp";
   actualizarCheckout();fiestasPaso(true);document.getElementById("co-pagar").scrollTop=0});
 document.getElementById("co-cuenta").addEventListener("click",e=>{const b=e.target.closest(".copiar");if(!b)return;const ok=()=>{b.textContent="Copiado";setTimeout(()=>b.textContent="Copiar",1600)};
