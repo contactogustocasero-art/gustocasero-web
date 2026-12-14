@@ -1751,6 +1751,8 @@ const sinDesayuno=k=>CERRADOS.includes(k)||!!FIESTAS.dias.find(x=>x.f===k);
    tomar("categoría de la carta","producto",["variedades que se incluyen"]) — sin variedades = todas. */
 function tomar(cat,n,vs){const c=C.find(x=>x.id===cat),p=c&&c.items.find(x=>x.n===n);if(!p)return null;const q={...p,b:cat};if(vs)q.v=p.v.filter(v=>vs.includes(v[0]));return q}
 FOTOS["fiestas|Budín inglés"]=["fiestas-budin-ingles-entero","fiestas-budin-ingles"];
+/* En fiestas la Tabla chica lleva focaccia: su propia foto */
+FOTOS["fiestas|Tabla chica"]="fiestas-tabla-chica";
 FOTOS["fiestas|Panettone"]=["fiestas-panettone","fiestas-panettone-corte"];
 const MENU_FIESTAS=[
  /* En fiestas las tablas llevan focaccia en vez de bagels */
@@ -1818,7 +1820,7 @@ C.forEach(c=>{
     const mp=(p.u&&/^x(\d+)$/.test(p.u))?+p.u.slice(1):(p.min||1);
     const chip=mp>1?`Mínimo ${mp} unidades`:(p.u||"");
     const porFila=p.v.some(v=>((p.b||c.id)+"|"+p.n+"|"+v[0]) in FILA);
-    const fs=FOTOS[(p.b||c.id)+"|"+p.n];
+    const fs=FOTOS[c.id+"|"+p.n]||FOTOS[(p.b||c.id)+"|"+p.n];
     const lista=fs?[].concat(fs):[];
     const fotoF=p.foto?`<div class="fotos"><button type="button" class="foto" data-big="fotos/${p.foto}.webp" aria-label="Ver foto de ${esc(p.n)}"><img src="fotos/${p.foto}.webp" alt="${esc(p.n)}" loading="lazy" width="600" height="600"></button></div>`:lista.length?`<div class="fotos">${lista.map(f=>`<button type="button" class="foto" data-big="fotos/${f}.jpg" aria-label="Ver foto de ${esc(p.n)}"><img src="fotos/${f}.jpg" alt="${esc(p.n)}" loading="lazy" width="600" height="600"></button>`).join("")}</div>`:null;
     const foto=fotoF||(lista.length?`<div class="fotos">${lista.map(f=>`<button type="button" class="foto" data-big="fotos/${f}.jpg" aria-label="Ver foto de ${esc(p.n)}"><img src="fotos/${f}${p.grande?"":GALERIA.includes(c.id)?"-c":"-t"}.jpg"${p.grande||GALERIA.includes(c.id)?"":` srcset="fotos/${f}-t.jpg 360w, fotos/${f}.jpg 1100w" sizes="(max-width:520px) 92vw, 210px"`} alt="${esc(p.n)}" loading="lazy" width="360" height="360"></button>`).join("")}</div>`:(fs===""?`<div aria-hidden="true"></div>`:`<div class="foto vacia" aria-hidden="true">${svg}</div>`));
