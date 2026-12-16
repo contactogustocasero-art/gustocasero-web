@@ -1767,6 +1767,7 @@ function tomar(cat,n,vs){const c=C.find(x=>x.id===cat),p=c&&c.items.find(x=>x.n=
 FOTOS["fiestas|Budín inglés"]=["fiestas-budin-ingles-entero","fiestas-budin-ingles"];
 /* En fiestas la Tabla chica lleva focaccia: su propia foto */
 FOTOS["fiestas|Tabla chica"]="fiestas-tabla-chica";
+FOTOS["fiestas|Tabla grande"]="fiestas-tabla-grande";
 FOTOS["fiestas|Panettone"]=["fiestas-panettone","fiestas-panettone-corte"];
 const MENU_FIESTAS=[
  /* En fiestas las tablas llevan focaccia en vez de bagels */
@@ -1775,6 +1776,8 @@ const MENU_FIESTAS=[
  tomar("picada","Dips"),
  tomar("picada","Galletones y frutos secos"),
  tomar("panaderia","Pitas"),
+ /* Bagels chicos al lado de las pitas: las 4 variedades que se estiman para las fiestas */
+ tomar("panaderia","Bagels chicos",["Sin relleno","Salmón ahumado, queso crema y ciboulette","Jamón crudo, queso crema y rúcula","Lomito ahumado, queso colonia y queso crema"]),
  {...tomar("tortas","Pavlova",["20 cm","28 cm"]),lado:0},
  {n:"Panettone",v:[["Panettone",720]]},
  {n:"Budín inglés",v:[["Budín inglés",600]]},
