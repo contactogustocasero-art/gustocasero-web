@@ -1779,7 +1779,8 @@ const MENU_FIESTAS=[
  /* Bagels chicos al lado de las pitas: las 4 variedades que se estiman para las fiestas */
  tomar("panaderia","Bagels chicos",["Sin relleno","Salmón ahumado, queso crema y ciboulette","Jamón crudo, queso crema y rúcula","Lomito ahumado, queso colonia y queso crema"]),
  {...tomar("tortas","Pavlova",["20 cm","28 cm"]),lado:0},
- {n:"Panettone",v:[["Panettone",720]]},
+ /* Panettone con dos opciones (20/12) */
+ {n:"Panettone",v:[["Pasas de uva y almendras",720],["Chips de chocolate",720]]},
  {n:"Budín inglés",v:[["Budín inglés",600]]},
  /* Postres individuales en caja de 6 o de 12, mezclando variedades (sin mínimo por variedad). Precio por unidad: pu.
     Selección de variedades para las fiestas (mismos nombres que en la carta). */
@@ -1817,7 +1818,7 @@ let modo="carta",guardado=new Map(),scriptListo=false;
 if(fiestasActivas())C.unshift({id:"fiestas",nombre:"Fin de año",titulo:tituloF(),ilus:"arbol",eyebrow:"",intro:"",pie:'<div id="fiestas-cab" class="fx-pie"></div>',items:MENU_FIESTAS});
 /* Especial diciembre: primera sección de la carta, con Panettone y Budín inglés (mismos precios y fotos que en fiestas). Hasta el 31 de diciembre de 2026 inclusive. */
 if(ahora()<new Date(2027,0,1)){
-  C.unshift({id:"diciembre",nombre:"Especial diciembre",ilus:"arbol",intro:"",items:[{n:"Panettone",lado:1,v:[["Panettone",720]]},{n:"Budín inglés",lado:1,v:[["Budín inglés",600]]}]});
+  C.unshift({id:"diciembre",nombre:"Especial diciembre",ilus:"arbol",intro:"",items:[{n:"Panettone",lado:1,v:[["Pasas de uva y almendras",720],["Chips de chocolate",720]]},{n:"Budín inglés",lado:1,v:[["Budín inglés",600]]}]});
   FOTOS["diciembre|Panettone"]=FOTOS["fiestas|Panettone"];FOTOS["diciembre|Budín inglés"]=FOTOS["fiestas|Budín inglés"]}
 C.forEach(c=>{
   if(GRUPOS[c.id]){const g=c.items[0];c.items=g.v.map((v,j)=>{const vf=VAR[c.id+"|"+v[0]];return{n:v[0],u:g.u,v:[[v[0],v[1]]],k:`${c.id}-0-${j}`,et:`${g.n}: ${v[0]}`,foto:vf?`dulce-${vf}`:null}})}
@@ -2153,7 +2154,7 @@ function cerrarCo(){co.hidden=true;co.classList.remove("listo");document.body.st
 co.addEventListener("cerrar-gracias",cerrarCo);
 /* Especial diciembre: hasta el 31/12, si el pedido no tiene Panettone ni Budín inglés, antes de los datos se ofrecen los dos
    (una vez por visita). Se suman al pedido que esté abierto: el de la carta o el de fiestas. */
-const ESPECIAL=[["Panettone","fiestas-panettone-t.jpg"],["Budín inglés","fiestas-budin-ingles-entero-t.jpg"]];
+const ESPECIAL=[["Panettone: Pasas de uva y almendras","fiestas-panettone-t.jpg"],["Panettone: Chips de chocolate","fiestas-panettone-t.jpg"],["Budín inglés","fiestas-budin-ingles-entero-t.jpg"]];
 const espDlg=document.getElementById("especial");let espVisto=false;
 const espCtrl=n=>{const sec=modo==="fiestas"?"fiestas":"diciembre";return [...document.querySelectorAll(".ctrl")].find(el=>el.dataset.k.startsWith(sec+"-")&&el.dataset.l===n)};
 const tieneEspecial=()=>[...pedido.values()].some(it=>/panet+on+e|bud[ií]n ingl[eé]s/i.test(it.l));
