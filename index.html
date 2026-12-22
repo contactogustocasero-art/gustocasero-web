@@ -1769,7 +1769,9 @@ const FIESTAS={
 /* Días con el local cerrado: no se pueden elegir ni en la carta ni en Desayunos */
 const CERRADOS=["2026-12-25","2027-01-01"];
 /* Desayunos no entrega en los días de fiestas ni en los cerrados */
-const sinDesayuno=k=>CERRADOS.includes(k)||!!FIESTAS.dias.find(x=>x.f===k);
+/* Días sin más cupo para desayunos (el resto de la carta sigue igual) */
+const DESAYUNOS_COMPLETOS=["2026-12-23"];
+const sinDesayuno=k=>CERRADOS.includes(k)||DESAYUNOS_COMPLETOS.includes(k)||!!FIESTAS.dias.find(x=>x.f===k);
 /* Menú de fiestas: productos de la carta (mismos precios y fotos) más los especiales.
    tomar("categoría de la carta","producto",["variedades que se incluyen"]) — sin variedades = todas. */
 function tomar(cat,n,vs){const c=C.find(x=>x.id===cat),p=c&&c.items.find(x=>x.n===n);if(!p)return null;const q={...p,b:cat};if(vs)q.v=p.v.filter(v=>vs.includes(v[0]));return q}
