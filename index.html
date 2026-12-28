@@ -1767,7 +1767,9 @@ const FIESTAS={
  ]
 };
 /* Días con el local cerrado: no se pueden elegir ni en la carta ni en Desayunos */
-const CERRADOS=["2026-12-25","2027-01-01"];
+const CERRADOS=["2026-12-25",
+ /* Enero: cerrado del 1 al 17 inclusive (se retoma el martes 19) */
+ ...Array.from({length:17},(_,i)=>`2027-01-${String(i+1).padStart(2,"0")}`)];
 /* Desayunos no entrega en los días de fiestas ni en los cerrados */
 /* Días con los cupos llenos: no se piden ni la carta ni Desayunos (en la carta se ven como «Completo») */
 const COMPLETOS=["2026-12-23"];
@@ -2106,7 +2108,7 @@ const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${Str
 function minRetiro(){const t=ahora(),h=t.getHours();t.setHours(0,0,0,0);t.setDate(t.getDate()+(h>=19?2:1));return t}
 function fechaOk(k){const x=diaF(k);if(modo==="fiestas")return !!x&&abierta(x);if(x||CERRADOS.includes(k)||COMPLETOS.includes(k))return false;const [y,m,d]=k.split("-").map(Number);return new Date(y,m-1,d)>=minRetiro()}
 function franjasLibres(d){if(modo==="fiestas"){const x=diaF(iso(d));return x?x.horas:[]}return FR}
-function pintarParaHoy(){const man=ahora();man.setDate(man.getDate()+1);const tarde=ahora().getHours()>=19&&!COMPLETOS.includes(iso(man));const q=tarde?"¿Lo necesitás para hoy o para mañana?":"¿Lo necesitás para hoy?";const t=encodeURIComponent(tarde?"¡Hola Gusto Casero! Quería consultar disponibilidad para un pedido para hoy o mañana.":"¡Hola Gusto Casero! Quería consultar disponibilidad para un pedido para hoy.");document.querySelectorAll("[data-parahoy]").forEach(p=>{p.innerHTML=`${q} <a href="https://wa.me/${WA}?text=${t}" target="_blank" rel="noopener">Comunicate por WhatsApp</a> para chequear disponibilidad.`})}
+function pintarParaHoy(){const man=ahora();man.setDate(man.getDate()+1);const cerrado=CERRADOS.includes(iso(ahora()));const tarde=ahora().getHours()>=19&&!COMPLETOS.includes(iso(man))&&!CERRADOS.includes(iso(man));const q=tarde?"¿Lo necesitás para hoy o para mañana?":"¿Lo necesitás para hoy?";const t=encodeURIComponent(tarde?"¡Hola Gusto Casero! Quería consultar disponibilidad para un pedido para hoy o mañana.":"¡Hola Gusto Casero! Quería consultar disponibilidad para un pedido para hoy.");document.querySelectorAll("[data-parahoy]").forEach(p=>{p.hidden=cerrado;p.innerHTML=`${q} <a href="https://wa.me/${WA}?text=${t}" target="_blank" rel="noopener">Comunicate por WhatsApp</a> para chequear disponibilidad.`})}
 pintarParaHoy();setInterval(pintarParaHoy,60000);
 /* Hoy (y mañana después de las 19 h) no se encargan por la web: el botón lleva a consultar por WhatsApp */
 function diasConsulta(){const d=ahora(),r=[];d.setHours(12,0,0,0);if(modo==="fiestas")return r;
@@ -2120,7 +2122,7 @@ function pintarFechas(){
   if(modo==="fiestas"){ayuda.textContent="";document.getElementById("co-fechas-nota").hidden=true;
     box.innerHTML=sinPasar().filter(x=>x.agotado||abierta(x)).map(x=>{if(x.agotado)return botonLleno(x);const d2=aFecha(x.f);return `<button type="button" data-f="${x.f}" aria-pressed="${fechaSel===x.f}"><small>${x.nombre}</small>${DIAS[d2.getDay()]} ${d2.getDate()} ${MES[d2.getMonth()]}</button>`}).join("");return}
   ayuda.textContent="martes a sábado · pedidos hasta las 19 h del día anterior";
-  {const nt=document.getElementById("co-fechas-nota");nt.hidden=!fiestasActivas();nt.textContent=`${(t=>t[0].toUpperCase()+t.slice(1))(numsF(" y "))} de diciembre se ${vigentes().length>1?"piden":"pide"} desde el menú de ${tituloF()}.`}
+  {const nt=document.getElementById("co-fechas-nota");nt.hidden=!fiestasActivas();if(!nt.hidden)nt.textContent=`${(t=>t[0].toUpperCase()+t.slice(1))(numsF(" y "))} de diciembre se ${vigentes().length>1?"piden":"pide"} desde el menú de ${tituloF()}.`}
   const cons=diasConsulta();if(consultaSel&&!cons.some(c=>c.k===consultaSel))consultaSel=null;
   cons.forEach(c=>{html+=`<button type="button" class="consulta" data-c="${c.k}" aria-pressed="${consultaSel===c.k}"><small>${c.t==="hoy"?"Hoy":"Mañana"}</small>${c.x.getDate()} ${MES[c.x.getMonth()]}</button>`});
   for(let i=1;i<24&&n<10;i++){const x=new Date(d);x.setDate(d.getDate()+i);const w=x.getDay();if(w<2||w>6)continue;
