@@ -1516,7 +1516,7 @@ nav.indice ul a[href="#fiestas"]::before,#menu-carta a[href="#fiestas"]::before{
         <p class="comp-est" id="ds-comp-est" aria-live="polite" hidden></p>
         <button type="button" class="comp-sin" id="ds-comp-sin" hidden>No puedo subirlo, lo mando por WhatsApp</button>
       </div>
-      <div class="cuenta" id="ds-local"><p class="cuenta-tit">Pago en el local</p><p class="pg-local">Solano García 2405<br>Martes a sábado, de 9 a 19 h</p></div>
+      <div class="cuenta" id="ds-local"><p class="cuenta-tit">Pago en el local</p><p class="pg-local">Solano García 2405<br><span id="ds-local-hs">Martes a sábado, de 9 a 19 h</span></p></div>
       <p class="co-aviso" id="ds-pg-aviso"></p>
     </div>
     <div class="co-foot">
@@ -1768,8 +1768,12 @@ const FIESTAS={
 };
 /* Días con el local cerrado: no se pueden elegir ni en la carta ni en Desayunos */
 const CERRADOS=["2026-12-25",
- /* Enero: cerrado del 1 al 17 inclusive (se retoma el martes 19) */
+ /* Enero: cerrado del 1 al 17 inclusive (se retoma el lunes 18, ver REAPERTURA) */
  ...Array.from({length:17},(_,i)=>`2027-01-${String(i+1).padStart(2,"0")}`)];
+/* Reapertura: ese día se abre aunque sea lunes. Los desayunos para ese día se pagan solo por transferencia; para los días
+   siguientes, quien paga en el local puede pasar a partir de ese día (el aviso se ve hasta que termina el día de la reapertura) */
+const REAPERTURA="2027-01-18";
+const abreDia=x=>(x.getDay()>=2&&x.getDay()<=6)||iso(x)===REAPERTURA;
 /* Desayunos no entrega en los días de fiestas ni en los cerrados */
 /* Días con los cupos llenos: no se piden ni la carta ni Desayunos (en la carta se ven como «Completo») */
 const COMPLETOS=["2026-12-23"];
@@ -2112,7 +2116,7 @@ function pintarParaHoy(){const man=ahora();man.setDate(man.getDate()+1);const ce
 pintarParaHoy();setInterval(pintarParaHoy,60000);
 /* Hoy (y mañana después de las 19 h) no se encargan por la web: el botón lleva a consultar por WhatsApp */
 function diasConsulta(){const d=ahora(),r=[];d.setHours(12,0,0,0);if(modo==="fiestas")return r;
-  for(let i=0;i<2;i++){const x=new Date(d);x.setDate(d.getDate()+i);const w=x.getDay(),k=iso(x);if(w<2||w>6||fechaOk(k)||CERRADOS.includes(k)||COMPLETOS.includes(k)||diaF(k))continue;r.push({k:iso(x),t:i===0?"hoy":"mañana",x})}
+  for(let i=0;i<2;i++){const x=new Date(d);x.setDate(d.getDate()+i);const w=x.getDay(),k=iso(x);if(!abreDia(x)||fechaOk(k)||CERRADOS.includes(k)||COMPLETOS.includes(k)||diaF(k))continue;r.push({k:iso(x),t:i===0?"hoy":"mañana",x})}
   return r}
 const botonLleno=x=>{const d=aFecha(x.f);return `<button type="button" class="lleno" data-lleno="${x.f}" aria-disabled="true"><small>Completo</small><b>${modo==="fiestas"?DIAS[d.getDay()]+" ":""}${d.getDate()} ${MES[d.getMonth()]}</b></button>`};
 function pintarFechas(){
@@ -2125,7 +2129,7 @@ function pintarFechas(){
   {const nt=document.getElementById("co-fechas-nota");nt.hidden=!fiestasActivas();if(!nt.hidden)nt.textContent=`${(t=>t[0].toUpperCase()+t.slice(1))(numsF(" y "))} de diciembre se ${vigentes().length>1?"piden":"pide"} desde el menú de ${tituloF()}.`}
   const cons=diasConsulta();if(consultaSel&&!cons.some(c=>c.k===consultaSel))consultaSel=null;
   cons.forEach(c=>{html+=`<button type="button" class="consulta" data-c="${c.k}" aria-pressed="${consultaSel===c.k}"><small>${c.t==="hoy"?"Hoy":"Mañana"}</small>${c.x.getDate()} ${MES[c.x.getMonth()]}</button>`});
-  for(let i=1;i<24&&n<10;i++){const x=new Date(d);x.setDate(d.getDate()+i);const w=x.getDay();if(w<2||w>6)continue;
+  for(let i=1;i<24&&n<10;i++){const x=new Date(d);x.setDate(d.getDate()+i);const w=x.getDay();if(!abreDia(x))continue;
     const xf=diaF(iso(x));if(xf){if(xf.agotado)html+=botonLleno(xf);else if(fiestasActivas()&&abierta(xf)){html+=`<button type="button" class="fiesta" data-fiesta="${xf.f}" aria-pressed="false" aria-label="${DIAS[w]} ${x.getDate()} de diciembre: ${xf.nombre}, se pide desde el menú de fiestas"><small>${xf.nombre}</small>${x.getDate()} ${MES[x.getMonth()]}</button>`;n++}continue}
     if(COMPLETOS.includes(iso(x))){html+=botonLleno({f:iso(x)});continue}
     if(!fechaOk(iso(x)))continue;
@@ -2336,7 +2340,7 @@ async function subirComprobante(file,id){const pdf=file.type==="application/pdf"
   function fechas(){let h="",n=0;const d=ahora();d.setHours(12,0,0,0);
     const tarde=ahora().getHours()>=19;
     if(fecha){const [fy,fm,fd]=fecha.split("-").map(Number);const t=ahora();t.setHours(12,0,0,0);const lim=new Date(t);lim.setDate(t.getDate()+(tarde?2:1));if(new Date(fy,fm-1,fd,12)<lim)fecha=null}
-    for(let i=(tarde?2:1);i<24&&n<12;i++){const x=new Date(d);x.setDate(d.getDate()+i);const w=x.getDay();const k=iso(x);if(w<2||w>6||sinDesayuno(k))continue;
+    for(let i=(tarde?2:1);i<24&&n<12;i++){const x=new Date(d);x.setDate(d.getDate()+i);const w=x.getDay();const k=iso(x);if(!abreDia(x)||sinDesayuno(k))continue;
       h+=`<button type="button" data-f="${k}" aria-pressed="${fecha===k}"><small>${i===1?"Mañana":DC[w]}</small>${x.getDate()} ${MES[x.getMonth()]}</button>`;n++}
     $("ds-fechas").innerHTML=h}
   function horas(){$("ds-horas").innerHTML=HS.map((x,i)=>`<button type="button" data-h="${i}" aria-pressed="${hora===i}">${x}</button>`).join("")}
@@ -2349,7 +2353,7 @@ async function subirComprobante(file,id){const pdf=file.type==="application/pdf"
   let mesCal=null;
   /* Fechas habilitadas a mano aunque ya pasó el corte de las 19 h del día anterior (formato AAAA-MM-DD) */
   const DES_HABILITADAS=["2026-11-19"];
-  function habil(x){const w=x.getDay();if(sinDesayuno(iso(x)))return false;if(DES_HABILITADAS.includes(iso(x))&&x>hoy0())return true;return w>=2&&w<=6&&x>=minFecha()}
+  function habil(x){if(sinDesayuno(iso(x)))return false;if(DES_HABILITADAS.includes(iso(x))&&x>hoy0())return true;return abreDia(x)&&x>=minFecha()}
   function cal(){
     const box=$("ds-cal"),min=minFecha();
     if(!mesCal)mesCal=new Date(min.getFullYear(),min.getMonth(),1);
@@ -2365,6 +2369,7 @@ async function subirComprobante(file,id){const pdf=file.type==="application/pdf"
     box.innerHTML=h}
   function fechaTxt(){if(!fecha)return"";const [y,m,d]=fecha.split("-").map(Number);return `${DIAS[new Date(y,m-1,d).getDay()]} ${d} de ${MESL[m-1]}`}
   function actualizar(){
+    opcionesPago();
     const v=vals(),e=errs(),n=palabras(v.msj);
     const c=$("ds-cont");c.textContent=`${n} / 35 palabras`;c.classList.toggle("mal",n>35);
     const msg=`¡Hola Gusto Casero! ${confirmado?"Confirmo mi pedido de desayuno a domicilio":"Quiero pedir un desayuno a domicilio"}:\n\n• Desayuno: ${radio("opcion")}${$("ds-vegchk").checked?" vegetariano":""}\n• Total: ${(f.querySelector('input[name="opcion"]:checked')?.closest("label").querySelector("em")?.textContent)||""}\n• Día de entrega: ${fechaTxt()}\n• Hora de entrega: ${hora!==null?HS[hora]+" h":""}\n• Dirección: ${v.dir}${v.dir2?" – "+v.dir2:""}\n• Zona: ${zonaP?zonaP.z+" ("+zonaP.b+")":""}\n• Ubicación: ${punto?"https://maps.google.com/?q="+punto[0]+","+punto[1]:""}\n\nEnvía: ${v.en} – ${v.ec}\nRecibe: ${v.rn} – ${v.rc}\n\nMensaje para la tarjeta: ${v.msj||"(sin mensaje)"}\n\nForma de pago: ${radio("pago")}${extraWA}`;
@@ -2385,9 +2390,15 @@ async function subirComprobante(file,id){const pdf=file.type==="application/pdf"
   function limpiarDes(){f.reset();confirmado=false;extraWA="";const cl=$("ds-comp-lbl");cl.classList.remove("ok");cl.textContent="Subir foto o PDF del comprobante";compEstado("");$("ds-comp-sin").hidden=true;$("ds-nota-pago").hidden=true;pasoPago(false);fecha=null;hora=null;punto=null;zonaP=null;intento=false;idDes=null;if(pin){pin.remove();pin=null}estado("");$("ds-res").hidden=true;mesCal=null;f.querySelectorAll(".err").forEach(p=>p.hidden=true);f.querySelectorAll("[aria-invalid]").forEach(x=>x.setAttribute("aria-invalid","false"));cal();horas();actualizar()}
   document.addEventListener("click",e=>{const b=e.target.closest(".des-pedir");if(!b)return;if(confirmado){abrir();return}const r=f.querySelector(`input[name="opcion"][value="${b.dataset.op}"]`);if(!r)return;r.checked=true;const l=r.closest("label");$("ds-elegido").innerHTML=`<strong>Desayuno ${esc(r.value)}</strong><small>${l.querySelector("small").textContent}</small><em>${l.querySelector("em").textContent}</em>`;abrir()});
   $("ds-cerrar").addEventListener("click",cerrar);
-  const TRANSF="Transferencia a cuenta Santander";
-  const NOTA={[TRANSF]:"Al confirmar el pedido te mostramos los datos de la cuenta para transferir.","En el local (previo pago)":"Lo pagás en el local: Solano García 2405, de martes a sábado de 9 a 19 h."};
-  const verCuenta=()=>{const pg=radio("pago");const n=$("ds-nota-pago");n.textContent=NOTA[pg]||"";n.hidden=!NOTA[pg]};
+  const TRANSF="Transferencia a cuenta Santander",LOCAL="En el local (previo pago)";
+  const NOTA={[TRANSF]:"Al confirmar el pedido te mostramos los datos de la cuenta para transferir.",[LOCAL]:"Lo pagás en el local: Solano García 2405, de martes a sábado de 9 a 19 h."};
+  /* Reapertura: textos y opciones de pago según el día de entrega */
+  const soloTransf=()=>fecha===REAPERTURA,pagaDesde=()=>!!fecha&&fecha>REAPERTURA&&iso(ahora())<=REAPERTURA;
+  const diaReap=()=>{const x=aFecha(REAPERTURA);return `${DIASL[x.getDay()]} ${x.getDate()} de ${MESL[x.getMonth()]}`};
+  function opcionesPago(){const i=f.querySelector(`input[name="pago"][value="${LOCAL}"]`),no=soloTransf();i.closest("label").hidden=no;if(no&&i.checked)i.checked=false}
+  const verCuenta=()=>{const pg=radio("pago");const n=$("ds-nota-pago");
+    const t=pg===LOCAL&&pagaDesde()?`Podés pasar a pagarlo a partir del ${diaReap()}, de 9 a 19 h, siempre antes del día de entrega: Solano García 2405.`:soloTransf()?`Para el ${diaReap()} el pago es solo por transferencia.${pg?" "+NOTA[pg]:""}`:NOTA[pg]||"";
+    n.textContent=t;n.hidden=!t};
   let confirmado=false,extraWA="";
   const cuerpo=f.closest(".co-body");
   function pasoPago(on){cuerpo.hidden=on;$("ds-pagar").hidden=!on;$("ds-confirmar").hidden=on;wa2.hidden=!on;$("ds-falta").hidden=on;$("ds-tit").textContent=on?"Último paso":"Datos de tu desayuno"}
@@ -2412,7 +2423,8 @@ async function subirComprobante(file,id){const pdf=file.type==="application/pdf"
     const total=op?op.closest("label").querySelector("em").textContent:"";
     regDes("Pago: pendiente (todavía no confirmado)");
     confirmado=true;extraWA="";actualizar();
-    $("ds-pg-tit").textContent=tr?`Transferí ${total} para agendarlo`:"Pasá por el local a pagarlo";
+    $("ds-pg-tit").textContent=tr?`Transferí ${total} para agendarlo`:pagaDesde()?`Pasá por el local a pagarlo a partir del ${diaReap()}`:"Pasá por el local a pagarlo";
+    $("ds-local-hs").textContent=pagaDesde()?`A partir del ${diaReap()}, de 9 a 19 h`:"Martes a sábado, de 9 a 19 h";
     $("ds-pg-res").textContent=`Desayuno ${radio("opcion")}${$("ds-vegchk").checked?" vegetariano":""} · ${fechaTxt()}, ${HS[hora]} h`;
     $("ds-cuenta").hidden=!tr;$("ds-comp").hidden=!tr;$("ds-local").hidden=tr;
     compListo(!tr);
