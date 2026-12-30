@@ -1835,8 +1835,10 @@ const rangoHoras=x=>`${x.horas[0]} a ${x.horas[x.horas.length-1]+1} h`;
 /* Dos pedidos separados: el de la carta de siempre y el de fiestas. Se intercambian al entrar o salir de la pantalla de fiestas. */
 let modo="carta",guardado=new Map(),scriptListo=false;
 if(fiestasActivas())C.unshift({id:"fiestas",nombre:"Fin de año",titulo:tituloF(),ilus:"arbol",eyebrow:"",intro:"",pie:'<div id="fiestas-cab" class="fx-pie"></div>',items:MENU_FIESTAS});
-/* Especial diciembre: primera sección de la carta, con Panettone y Budín inglés (mismos precios y fotos que en fiestas). Hasta el 31 de diciembre de 2026 inclusive. */
-if(ahora()<new Date(2027,0,1)){
+/* Especial diciembre: primera sección de la carta, con Panettone y Budín inglés (mismos precios y fotos que en fiestas). Apagada el 30/12/2026.
+   Con false no aparece ni la sección ni el cartel que ofrece los dos antes de los datos del pedido. */
+const ESPECIAL_DICIEMBRE=false;
+if(ESPECIAL_DICIEMBRE){
   C.unshift({id:"diciembre",nombre:"Especial diciembre",ilus:"arbol",intro:"",items:[{n:"Panettone",lado:1,v:[["Pasas de uva y almendras",720],["Chips de chocolate",720]]},{n:"Budín inglés",lado:1,v:[["Budín inglés",600]]}]});
   FOTOS["diciembre|Panettone"]=FOTOS["fiestas|Panettone"];FOTOS["diciembre|Budín inglés"]=FOTOS["fiestas|Budín inglés"]}
 C.forEach(c=>{
@@ -2182,7 +2184,7 @@ const tieneEspecial=()=>[...pedido.values()].some(it=>/panet+on+e|bud[ií]n ingl
 function pintarEsp(){document.getElementById("esp-lista").innerHTML=ESPECIAL.map(([n,f])=>{const el=espCtrl(n);if(!el)return"";const it=pedido.get(el.dataset.k);
   return `<li><img src="fotos/${f}" alt="" width="72" height="72"><span class="esp-n"><strong>${n}</strong><span>${fmt(+el.dataset.p)}</span></span><span class="ctrl${it?" on":""}" data-n="${esc(n)}"><button type="button" class="menos" aria-label="Quitar ${esc(n)}">−</button><span class="q" aria-live="polite">${it?it.q:0}</span><button type="button" class="mas" aria-label="Agregar ${esc(n)}">+</button></span></li>`}).join("")}
 function continuarPedido(){
-  if(!espVisto&&ahora()<new Date(2027,0,1)&&!tieneEspecial()&&ESPECIAL.some(([n])=>espCtrl(n))){espVisto=true;pintarEsp();espDlg.hidden=false;document.getElementById("esp-seguir").focus();return}
+  if(!espVisto&&ESPECIAL_DICIEMBRE&&!tieneEspecial()&&ESPECIAL.some(([n])=>espCtrl(n))){espVisto=true;pintarEsp();espDlg.hidden=false;document.getElementById("esp-seguir").focus();return}
   abrirCo()}
 document.getElementById("esp-lista").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const el=espCtrl(b.closest(".ctrl").dataset.n);if(!el)return;
   const k=el.dataset.k,it=pedido.get(k),m=+el.dataset.m||1;
